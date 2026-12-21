@@ -379,9 +379,22 @@
       margin-right: auto;
       border: 1px solid transparent;
     }
+    /* Indicadores integrados à paleta do vitral (Tema Café na Mesa):
+       Eixo 1 · verde sálvia · Eixo 2 · âmbar → azul calmo · Eixo 3 · terracota → lilás suave */
+    .eixo-label::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
     .eixo-1 { border-color: var(--eixo-1); }
+    .eixo-1::before { background: var(--accent-estacao-1); }
     .eixo-2 { border-color: var(--eixo-2); }
+    .eixo-2::before { background: linear-gradient(135deg, var(--accent-luz), var(--accent-estacao-3)); }
     .eixo-3 { border-color: var(--eixo-3); }
+    .eixo-3::before { background: linear-gradient(135deg, var(--accent-estacao-4), var(--accent-estacao-5)); }
 
     .station {
       display: grid;
@@ -618,6 +631,40 @@
     }
 
     /* =====================================================================
+       Cards genéricos (usados na faixa da Tríade do Discipulado)
+       ===================================================================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .card h3 {
+      font-size: var(--size-h3);
+      font-weight: var(--fw-bold);
+      color: var(--charcoal-dark);
+    }
+    .card p {
+      font-size: 0.98rem;
+      color: var(--charcoal-dark);
+      line-height: 1.6;
+    }
+
+    /* =====================================================================
        Rodapé
        ===================================================================== */
     footer {
@@ -712,10 +759,32 @@
   <!-- Hero -->
   <section class="hero" id="inicio">
     <div class="container hero-content">
-      <h1>Bem-vindo à Academia de Ensino Vitral</h1>
-      <p>Descubra quem você é em Cristo e dê os próximos passos em sua jornada de discipulado, acompanhado pela comunidade.</p>
+      <span class="hero-eyebrow">Ritmo da graça · Sem pressa, sem cobrança</span>
+      <h1>A mesa está posta. Você não precisa ser perfeito para chegar.</h1>
+      <p>Na Comunidade Vitral, a gente caminha no ritmo da graça: Esteja com Jesus, Torne-se como Ele, Faça como Ele fez. Sem pressa, sem cobrança e com espaço para a sua história.</p>
       <div class="hero-actions">
-        <a href="#jornada" class="btn btn-primary">Explorar a Jornada</a>
+        <a href="#jornada" class="btn btn-primary">Sentar à mesa</a>
+        <a href="sobre/index.html" class="btn btn-secondary">Como funciona na prática</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faixa da Tríade do Discipulado -->
+  <section class="section triade-strip">
+    <div class="container">
+      <div class="grid-3 triade-grid">
+        <article class="card triade-card">
+          <h3>Esteja com Jesus</h3>
+          <p>Presença e descanso: comece ouvindo, respirando e descobrindo quem você é em Deus.</p>
+        </article>
+        <article class="card triade-card">
+          <h3>Torne-se como Ele</h3>
+          <p>Caráter no cotidiano: cultive hábitos reais na casa, no trabalho e no PG, com pausa sem culpa.</p>
+        </article>
+        <article class="card triade-card">
+          <h3>Faça como Ele fez</h3>
+          <p>Cuidado na cidade: sirva com simplicidade, abra a mesa e puxe a cadeira para o próximo.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -732,7 +801,7 @@
         </div>
 
         <!-- Eixo 1 -->
-        <h3 class="eixo-label eixo-1">🟢 Eixo 1 · Acolher &amp; Pertencer</h3>
+        <h3 class="eixo-label eixo-1">Acolher &amp; Pertencer</h3>
 
         <article class="station station-1 is-current" aria-label="Estação 1 — Trilha de Novos">
           <div class="icon">🌱</div>
@@ -749,7 +818,7 @@
         </article>
 
         <!-- Eixo 2 -->
-        <h3 class="eixo-label eixo-2">🔵 Eixo 2 · Formar &amp; Enraizar</h3>
+        <h3 class="eixo-label eixo-2">Formar &amp; Enraizar</h3>
 
         <article class="station station-2" aria-label="Estação 2 — Praticando o Caminho">
           <div class="icon">🌿</div>
@@ -771,7 +840,7 @@
             <h4>Estação 3 · Fundamentos da Fé</h4>
             <p class="question">O que creio?</p>
             <p class="fruto">Mordomo · alguém que compreende e ensina a fé</p>
-            <p class="description">Aprofunde a base bíblica (NVT), os Cinco Solas, a Confissão de Westminster e os 4 Atos da grande história de Deus em 8 encontros abertos ao diálogo.</p>
+            <p class="description">Aprofunde a base bíblica (NVT — a tradução padrão usada em toda a página), os Cinco Solas (os cinco princípios que definem a fé) e a Confissão de Westminster (o jeito oficial da igreja) e os 4 Atos da grande história de Deus em 8 encontros abertos ao diálogo.</p>
           </div>
           <div class="station-meta">
             <span class="duracao">8 passos</span>
@@ -780,13 +849,13 @@
         </article>
 
         <!-- Eixo 3 -->
-        <h3 class="eixo-label eixo-3">🔴 Eixo 3 · Enviar &amp; Multiplicar</h3>
+        <h3 class="eixo-label eixo-3">Enviar &amp; Multiplicar</h3>
 
         <article class="station station-4" aria-label="Estação 4 — Serviço &amp; Gestão">
           <div class="icon">🪣🧹</div>
           <div class="station-body">
             <h4>Estação 4 · Serviço &amp; Gestão</h4>
-            <p class="question">Como sirvo com meus dons e limites?</p>
+            <p class="question">Como sirvo?</p>
             <p class="fruto">Mordomo na Casa / Coordenador · exercício prático da mordomia com limites e descanso</p>
             <p class="description">Desenvolva liderança servicial e cuidado prático em 4 frentes: Acolhimento, Logística, Experiência e Ensino &amp; Membresia (IPIB).</p>
           </div>
@@ -800,7 +869,7 @@
           <div class="icon">🤝✨</div>
           <div class="station-body">
             <h4>Estação 5 · Multiplicação &amp; Envio</h4>
-            <p class="question">Como cuido do vitral para outros?</p>
+            <p class="question">Como cuido?</p>
             <p class="fruto">Multiplicador / Facilitador · quem forma novos filhos, servos e mordomos</p>
             <p class="description">Esperança e cidade, casa e trabalho como mesa, pastoreio de PGs, mentoria 5:1 e cuidado com quem cuida dentro da governança presbiteriana. Conteúdo em breve.</p>
           </div>

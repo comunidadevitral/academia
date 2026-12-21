@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre a Academia Vitral</title>
+  <meta name="description" content="Sobre a Academia de Ensino da Comunidade Vitral: jornada de discipulado em 5 estações e 3 eixos — acolher, formar e enviar.">
+  <meta name="theme-color" content="#005F6B">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <style>
+    /* =====================================================================
+       Tokens — vivem em css/tokens.css (espelho da Marca Nova do site)
+       ===================================================================== */
+
+    :root {
+      /* Pesos de fonte — tokens */
+      --fw-light: 300;
+      --fw-regular: 400;
+      --fw-medium: 500;
+      --fw-semibold: 600;
+      --fw-bold: 700;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--charcoal-dark);
+      background: var(--white);
+      font-family: var(--font-sans);
+      font-size: var(--size-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* =====================================================================
+       Skip link & focus
+       ===================================================================== */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      left: 0;
+      top: 0;
+      width: auto;
+      height: auto;
+      color: var(--white);
+      background: var(--teal-primary);
+      padding: 0.5rem 0.75rem;
+      z-index: 1000;
+      border-radius: var(--radius-btn);
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-offset);
+    }
+
+    /* =====================================================================
+       Utilities
+       ===================================================================== */
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      font-weight: var(--fw-bold);
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid transparent;
+      min-height: 48px; /* área de toque ≥48dp */
+      min-width: 48px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--petroleo);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-primary:hover {
+      background: var(--petroleo-deep);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--petroleo);
+      color: var(--petroleo);
+    }
+    .btn-secondary:hover { background: rgba(93, 64, 55, 0.08); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--charcoal-dark);
+    }
+    .btn-ghost:hover { color: var(--sage); }
+
+    /* Theme toggle button — ícone centralizado, sem texto visível */
+    .theme-toggle {
+      padding: 0.5rem;
+      min-width: 48px;
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+    }
+    .theme-toggle .theme-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .btn[aria-disabled="true"],
+    .btn.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .btn[aria-disabled="true"]:active { transform: none; }
+
+    /* =====================================================================
+       Header (desktop) / Bottom nav (mobile)
+       ===================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-nova);
+      z-index: 100;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: var(--fw-bold);
+      font-size: 1.25rem;
+      color: var(--teal-primary);
+    }
+    .logo span { color: var(--charcoal-dark); font-weight: var(--fw-medium); }
+
+    .nav-desktop {
+      display: none;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .nav-desktop a {
+      color: var(--charcoal-dark);
+      font-weight: var(--fw-medium);
+      font-size: 0.95rem;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+    .nav-desktop a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--teal-primary);
+      transition: width var(--transition);
+    }
+    .nav-desktop a:hover::after,
+    .nav-desktop a.active::after { width: 100%; }
+
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 110;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--teal-primary);
+      border-radius: var(--radius-pill);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    /* Bottom navigation — mobile */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--white);
+      border-top: 1px solid var(--border-nova);
+      display: flex;
+      justify-content: space-around;
+      padding: 0.5rem 0;
+      z-index: 90;
+      box-shadow: var(--shadow-sm);
+    }
+    .bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.125rem;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: var(--fw-semibold);
+      padding: 0.6rem 0.5rem;
+      flex: 1;
+      min-height: 48px;
+      min-width: 48px;
+    }
+    .bottom-nav a.active,
+    .bottom-nav a:hover { color: var(--teal-primary); }
+
+    /* =====================================================================
+       Hero
+       ===================================================================== */
+    .hero {
+      position: relative;
+      padding-top: 96px;
+      padding-bottom: 4rem;
+      background: linear-gradient(180deg, var(--sage-claro) 55%, var(--white) 100%);
+      color: var(--charcoal-dark);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Assinatura da marca: tira de 4 gemas do vitral */
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      background: var(--grad-gemas);
+    }
+
+    .hero-content { max-width: 760px; margin: 0 auto; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: var(--label);
+      font-weight: var(--fw-bold);
+      color: var(--petroleo-deep);
+      background: rgba(93, 64, 55, 0.16);
+      border: 1px solid rgba(93, 64, 55, 0.35);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: var(--h1);
+      font-weight: var(--fw-bold);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.015em;
+      text-shadow: var(--shadow-sm); /* garante legibilidade sobre gradiente */
+    }
+
+    .hero p {
+      font-size: var(--body);
+      color: var(--muted-nova);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* =====================================================================
+       Seções
+       ===================================================================== */
+    .section { padding: var(--section) 0; scroll-margin-top: 80px; }
+
+    /* Banda alternada clara — mesmo ritmo do site */
+    .section-alt {
+      background: var(--sage-claro);
+      border-top: 1px solid var(--border-nova);
+      border-bottom: 1px solid var(--border-nova);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-label {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: var(--label);
+      font-weight: var(--fw-bold);
+      color: var(--petroleo);
+      margin-bottom: 0.75rem;
+    }
+    .section-title h2 {
+      font-size: var(--h2);
+      font-weight: var(--fw-bold);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .section-title p {
+      color: var(--muted-nova);
+      font-size: var(--body);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       Card genérico (estilo referência)
+       ===================================================================== */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border-nova);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card h3 {
+      font-size: var(--h3);
+      font-weight: var(--fw-bold);
+      color: var(--charcoal-dark);
+      margin-bottom: 0.75rem;
+    }
+    .card p {
+      font-size: var(--body);
+      color: var(--charcoal-dark);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    /* Grid de 3 colunas */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    /* =====================================================================
+       Rodapé
+       ===================================================================== */
+    footer {
+      border-top: 1px solid var(--border-nova);
+      padding: 3rem 0 2rem;
+      text-align: center;
+      color: var(--muted-nova);
+      font-size: var(--small);
+    }
+    .footer-text {
+      color: var(--text-secondary);
+      font-size: var(--size-small);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       Responsividade
+       ===================================================================== */
+    @media (min-width: 768px) {
+      .nav-desktop { display: flex; }
+      .nav-toggle { display: none; }
+      .bottom-nav { display: none; }
+
+      .hero { padding-top: 96px; padding-bottom: 5rem; }
+      .section { padding: 6rem 0; }
+
+      .hero-actions { flex-direction: row; justify-content: center; }
+      .hero-actions .btn { min-width: 220px; }
+    }
+
+    @media (max-width: 767px) {
+      .hero-actions .btn { width: 100%; max-width: 300px; }
+    }
+
+    /* =====================================================================
+       Reduced motion
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+  <!-- Header (desktop) -->
+  <header>
+    <div class="container header-container">
+      <a class="logo" href="../index.html">
+        <span>Vitral</span>Academia
+      </a>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../index.html#jornada">Jornada</a>
+        <a href="../recursos/index.html">Recursos</a>
+        <a href="index.html" class="active" aria-current="page">Sobre</a>
+        <button class="btn btn-ghost theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-content">
+      <span class="hero-eyebrow">Sobre a Academia Vitral</span>
+      <h1>Sobre a Academia Vitral</h1>
+      <p>O hub digital da jornada de discipulado da Comunidade Vitral — IPIB São José do Rio Preto.</p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main id="main">
+
+    <section class="section" id="propósito">
+      <div class="container">
+        <div class="section-title">
+          <h2>Quem somos & propósito</h2>
+          <p>Por que existe a Academia Vitral e para quem ela serve.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <p>A <strong>Academia Vitral</strong> é o hub digital centralizador da jornada de discipulado da <strong>Comunidade Vitral (IPIB São José do Rio Preto)</strong>. Ela substitui pastas soltas do Google Drive por uma porta de entrada <strong>acolhedora, limpa e aberta</strong>, onde qualquer pessoa — visitante, membro ou facilitador — encontra o seu próximo passo e baixa as apostilas diretamente.</p>
+          </article>
+          <article class="card">
+            <p>Sua arquitetura curricular oficial é a <strong>Trilha Vitral (v3.4)</strong>, organizada em <strong>5 estações</strong> (`1 · Acolhida` a `5 · Cuidado`) sob a <strong>Regra de Ouro</strong>: *"Trilha, não meta / fila indiana"*, com pausa e retorno sem culpa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="publico-alvo">
+      <div class="container">
+        <div class="section-title">
+          <h2>Público-alvo (sem separação por login)</h2>
+          <p>Três perfis, um mesmo acesso livre e direto.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Visitante / Quem chega agora</h3>
+            <p>Precisa entender a jornada em 2 minutos, sem jargões teológicos, no tom do <em>Mapa da Jornada do Discípulo</em>.</p>
+          </article>
+          <article class="card">
+            <h3>Discípulo em caminhada (PG)</h3>
+            <p>Busca baixar a apostila do passo atual e consultar ferramentas práticas do cotidiano: <strong>C.A.F.E.</strong> e <strong>G.A.P.I.S.</strong>.</p>
+          </article>
+          <article class="card">
+            <h3>Facilitador / Liderança / Conselho (IPIB)</h3>
+            <p>Precisa de acesso direto às <strong>Apostilas do Facilitador</strong>, aos <strong>Guias de Transição</strong> (`1→2` a `4→5`) e ao <strong>Termômetro do Ritmo (Sinal Verde)</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fronteiras">
+      <div class="container">
+        <div class="section-title">
+          <h2>Fronteiras do produto</h2>
+          <p>O que é — e o que não é — a Academia Vitral.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>100% estático e aberto</h3>
+            <p>Hospedado no Cloudflare Pages com downloads diretos em `/downloads/`. Sem login, sem senha, sem controle de membros e sem banco de dados.</p>
+          </article>
+          <article class="card">
+            <h3>Fonte de verdade editorial</h3>
+            <p>Os textos originais são editados no Google Drive (v3.4); o site entrega as versões finais validadas para leitura leve e download.</p>
+          </article>
+          <article class="card">
+            <h3>Cultura Conciliar IPIB</h3>
+            <p>Respeito à governança presbiteriana, às crianças como igreja hoje, às assembleias com maturidade e à simplicidade da fé reformada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom navigation (mobile) -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="../index.html">
+      <span aria-hidden="true">🏠</span>
+      <span>Início</span>
+    </a>
+    <a href="../index.html#jornada">
+      <span aria-hidden="true">🗺️</span>
+      <span>Jornada</span>
+    </a>
+    <a href="../recursos/index.html">
+      <span aria-hidden="true">📎</span>
+      <span>Recursos</span>
+    </a>
+    <a href="index.html" class="active" aria-current="page">
+      <span aria-hidden="true">👤</span>
+      <span>Sobre</span>
+    </a>
+    <button class="btn btn-ghost theme-toggle" id="theme-toggle-bottom" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">🌙</span>
+    </button>
+  </nav>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="footer-text">
+        Academia de Ensino Vitral · IPIB São José do Rio Preto · 2026
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /* Ativa link do bottom-nav ao clicar */
+    const navLinks = document.querySelectorAll('.bottom-nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function () {
+        navLinks.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    /* Menu toggle (placeholder — comportamento simples) */
+    const navToggle = document.querySelector('.nav-toggle');
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!expanded));
+      });
+    }
+
+    /* =====================================================================
+       Dark mode toggle — alternância clara/escuro com localStorage
+       ===================================================================== */
+    (function () {
+      const toggleBtn = document.getElementById('theme-toggle');
+      const toggleBtnBottom = document.getElementById('theme-toggle-bottom');
+      const html = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          html.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark');
+          toggleBtn?.setAttribute('aria-pressed', 'true');
+          toggleBtnBottom?.setAttribute('aria-pressed', 'true');
+          document.querySelectorAll('.theme-icon').forEach(icon => {
+            icon.textContent = '☀️';
+          });
+        } else {
+          html.removeAttribute('data-theme');
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
+          toggleBtn?.setAttribute('aria-pressed', 'false');
+          toggleBtnBottom?.setAttribute('aria-pressed', 'false');
+          document.querySelectorAll('.theme-icon').forEach(icon => {
+            icon.textContent = '🌙';
+          });
+        }
+      }
+
+      function toggleTheme() {
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        html.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('theme', nextTheme);
+        applyTheme(nextTheme);
+      }
+
+      // Inicializa com preferência salva ou modo claro (padrão)
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        applyTheme(savedTheme);
+      } else {
+        html.removeAttribute('data-theme');
+        toggleBtn?.setAttribute('aria-pressed', 'false');
+        toggleBtnBottom?.setAttribute('aria-pressed', 'false');
+      }
+
+      toggleBtn?.addEventListener('click', toggleTheme);
+      toggleBtnBottom?.addEventListener('click', toggleTheme);
+    })();
+  </script>
+
+</body>
+</html>

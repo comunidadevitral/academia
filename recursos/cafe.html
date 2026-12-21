@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C.A.F.É. — Academia de Ensino Vitral</title>
+  <meta name="description" content="Guia rápido de ritmo de graça C.A.F.É. (Coração, Alma, Força e Entendimento) para discípulos da Comunidade Vitral.">
+  <meta name="theme-color" content="#005F6B">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font-sans); font-size: 16px; line-height: 1.5; scroll-behavior: smooth; }
+    body { color: var(--charcoal-dark); background: var(--white); font-family: var(--font-sans); font-size: var(--size-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; } ul { list-style: none; } img { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { left: 0; top: 0; width: auto; height: auto; color: var(--white); background: var(--teal-primary); padding: 0.5rem 0.75rem; z-index: 1000; border-radius: var(--radius-btn); }
+    :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 13px 26px; border-radius: var(--radius); font-weight: var(--fw-bold); font-family: inherit; font-size: 0.98rem; cursor: pointer; transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.15s ease, box-shadow 0.15s ease; border: 1px solid transparent; min-height: 48px; min-width: 48px; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--petroleo); color: var(--white); box-shadow: var(--shadow-md); will-change: transform, box-shadow; }
+    .btn-primary:hover { background: var(--petroleo-deep); box-shadow: var(--shadow-lg); }
+    .btn-secondary { background: transparent; border-color: var(--petroleo); color: var(--petroleo); }
+    .btn-secondary:hover { background: rgba(93, 64, 55, 0.08); }
+    .btn-ghost { background: transparent; color: var(--charcoal-dark); }
+    .btn-ghost:hover { color: var(--sage); }
+    .theme-toggle { padding: 0.5rem; min-width: 48px; min-height: 48px; display: grid; place-items: center; }
+    .theme-toggle .theme-icon { font-size: 1.2rem; line-height: 1; }
+    .btn[aria-disabled="true"], .btn.disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+    .btn[aria-disabled="true"]:active { transform: none; }
+    header { position: fixed; top: 0; width: 100%; background: var(--header-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-nova); z-index: 100; }
+    .header-container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: var(--fw-bold); font-size: 1.25rem; color: var(--teal-primary); }
+    .logo span { color: var(--charcoal-dark); font-weight: var(--fw-medium); }
+    .nav-desktop { display: none; gap: 1.75rem; align-items: center; }
+    .nav-desktop a { color: var(--charcoal-dark); font-weight: var(--fw-medium); font-size: 0.95rem; padding: 0.5rem 0; position: relative; }
+    .nav-desktop a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--teal-primary); transition: width var(--transition); }
+    .nav-desktop a:hover::after, .nav-desktop a.active::after { width: 100%; }
+    .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 48px; height: 48px; background: transparent; border: none; cursor: pointer; padding: 0; z-index: 110; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--teal-primary); border-radius: var(--radius-pill); transition: transform var(--transition), opacity var(--transition); }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--white); border-top: 1px solid var(--border-nova); display: flex; justify-content: space-around; padding: 0.5rem 0; z-index: 90; box-shadow: var(--shadow-sm); }
+    .bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; color: var(--text-secondary); font-size: 0.75rem; font-weight: var(--fw-semibold); padding: 0.6rem 0.5rem; flex: 1; min-height: 48px; min-width: 48px; }
+    .bottom-nav a.active, .bottom-nav a:hover { color: var(--teal-primary); }
+    .hero { position: relative; padding-top: 96px; padding-bottom: 4rem; background: linear-gradient(180deg, var(--sage-claro) 55%, var(--white) 100%); color: var(--charcoal-dark); text-align: center; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--grad-gemas); }
+    .hero-content { max-width: 760px; margin: 0 auto; }
+    .hero-eyebrow { display: inline-block; text-transform: uppercase; letter-spacing: 0.16em; font-size: var(--label); font-weight: var(--fw-bold); color: var(--petroleo-deep); background: rgba(93, 64, 55, 0.16); border: 1px solid rgba(93, 64, 55, 0.35); padding: 6px 14px; border-radius: var(--radius-pill); margin-bottom: 1.2rem; }
+    .hero h1 { font-size: var(--h1); font-weight: var(--fw-bold); line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.015em; text-shadow: var(--shadow-sm); }
+    .hero p { font-size: var(--body); color: var(--muted-nova); line-height: 1.6; margin-bottom: 2rem; }
+    .content-section { padding: var(--section) 0; }
+    .content-section h2 { font-size: var(--h2); font-weight: var(--fw-bold); color: var(--petroleo); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+    .content-section p { font-size: var(--body); color: var(--charcoal-dark); line-height: 1.6; margin-bottom: 1.25rem; }
+    .content-section blockquote { border: 1px solid var(--border-nova); margin: 1.5rem 0; padding: 1rem 1.5rem; background: var(--sage-claro); border-radius: var(--radius); font-size: var(--body); font-style: italic; color: var(--charcoal-dark); }
+    .content-section table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+    .content-section th, .content-section td { border: 1px solid var(--border-nova); padding: 0.75rem; text-align: left; }
+    .content-section th { background: var(--sage-claro); font-weight: var(--fw-bold); color: var(--petroleo); }
+    .content-section .highlight-box { background: var(--sage-claro); border-radius: var(--radius); padding: 1.5rem; margin: 2rem 0; border: 1px solid var(--border-nova); }
+    .content-section .tip { background: rgba(93, 64, 55, 0.08); border: 1px dashed rgba(93, 64, 55, 0.25); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.5rem 0; font-size: 0.98rem; }
+    .content-section h3 { font-size: var(--h3); font-weight: var(--fw-bold); color: var(--petroleo); margin-top: 2rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .content-section h4 { font-size: var(--body); font-weight: var(--fw-bold); color: var(--petroleo-deep); margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    .cafe-table td:first-child, .cafe-table th:first-child { text-align: center; font-size: 1.5rem; }
+    .acoes-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .acao-card { border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-md); padding: 1.75rem; border: 1px solid var(--border-nova); }
+    .acao-card h3 { font-size: var(--h3); font-weight: var(--fw-bold); color: var(--petroleo); margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .acao-card p { font-size: var(--body); color: var(--charcoal-dark); line-height: 1.6; margin-bottom: 1rem; }
+    .acao-card ol { padding-left: 1.25rem; margin-bottom: 1rem; }
+    .acao-card li { font-size: var(--body); color: var(--charcoal-dark); line-height: 1.6; margin-bottom: 0.5rem; }
+    .faq-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .faq-table td { border: 1px solid var(--border-nova); padding: 0.75rem; font-size: var(--body); vertical-align: top; }
+    .faq-table td:first-child { font-weight: var(--fw-bold); color: var(--petroleo); width: 30%; background: var(--sage-claro); }
+    .orcacao-final { background: var(--sage-claro); border-radius: var(--radius); padding: 2rem; margin: 3rem 0; border: 1px solid var(--border-nova); }
+    .orcacao-final p { font-size: var(--body); color: var(--charcoal-dark); line-height: 1.6; margin-bottom: 1rem; }
+    .assinatura-final { margin-top: 3rem; text-align: center; color: var(--muted-nova); font-size: var(--small); }
+    .signature-text { font-size: var(--small); font-style: normal; color: var(--muted-nova); }
+    footer { border-top: 1px solid var(--border-nova); padding: 3rem 0 2rem; text-align: center; color: var(--muted-nova); font-size: var(--small); }
+    .footer-text { color: var(--text-secondary); font-size: var(--size-small); text-align: center; }
+    @media (min-width: 768px) { .nav-desktop { display: flex; } .nav-toggle { display: none; } .bottom-nav { display: none; } .hero { padding-top: 96px; padding-bottom: 5rem; } .content-section { padding: var(--section) 0; } .acoes-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 767px) { .content-section h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+  <header>
+    <div class="container header-container">
+      <a class="logo" href="index.html"><span>Vitral</span>Academia</a>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="../index.html#jornada">Jornada</a>
+        <a href="index.html" class="active" aria-current="page">Recursos</a>
+        <a href="../sobre/index.html">Sobre</a>
+        <button class="btn btn-ghost theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span></button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="container hero-content">
+      <h1>C.A.F.É. na Prática</h1>
+      <p>Um ritmo de graça para viver com Jesus na semana.</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+
+      <section class="content-section" id="inicial">
+        <p>Amigo, amiga,</p>
+        <p>Seguir Jesus não é carregar uma mochila pesada de regras religiosas, mas aprender um <strong>ritmo de graça</strong>.</p>
+        <p>Na correria de São José do Rio Preto — entre o trânsito, o trabalho, os boletos e o calor da semana —, é fácil viver no piloto automático. Quando a gente percebe, o corpo está exausto, a mente está ansiosa e a fé virou só mais um compromisso na agenda de domingo.</p>
+        <p>Uma coisa importante: <strong>você é Mordomo</strong> — isso é quem você é diante de Deus. Cuidar da sua rotina não serve para tentar ganhar pontos com o Criador. É uma resposta livre de quem já foi acolhido pela graça e deseja amar a Deus e servir ao próximo por inteiro.</p>
+        <p>Na Vitral, usamos a sigla <strong>C.A.F.É.</strong> (<strong>Coração, Alma, Força e Entendimento</strong>) para organizar esse ritmo de vida. Este guia aprofunda o que vivemos na Estação 2.1 da nossa Trilha, ajudando você a caminhar com leveza, equilíbrio e propósito.</p>
+        <p>Vamos juntos?</p>
+        <blockquote>“Luz de Jesus através de quem você é.”<br><span class="signature-text">— Academia de Ensino Vitral</span></blockquote>
+      </section>
+
+      <section class="content-section" id="o-que-e">
+        <h2>O que é o C.A.F.É.?</h2>
+        <p><strong>C.A.F.É.</strong> é um ritmo semanal simples que integra quatro dimensões da nossa vida: <strong>Coração, Alma, Força e Entendimento</strong>.</p>
+        <p>Ele nasce do chamado de Jesus para amarmos a Deus com todo o nosso ser e amarmos o nosso próximo como a nós mesmos (Marcos 12.30-31, NVT). Em vez de dividir a vida entre “coisas espirituais” e “coisas comuns”, o C.A.F.É. ajuda você a enxergar cada detalhe da semana como lugar de encontro com Deus.</p>
+        <p>Ele também dá movimento prático aos três ambientes do nosso <strong>Cordão de Três Dobras</strong> (<strong>Casa, PG e Culto</strong>), funcionando como um apoio leve para a sua caminhada não se arrastar na exaustão.</p>
+
+        <table class="cafe-table">
+          <thead>
+            <tr>
+              <th>Letra</th>
+              <th>Pilar</th>
+              <th>O que significa</th>
+              <th>Onde acontece</th>
+              <th>Prática sugerida</th>
+              <th>Sustentação Bíblica (NVT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>❤️ C</td>
+              <td><strong>Coração</strong></td>
+              <td>Cultivar afeição sincera e intimidade com Deus.</td>
+              <td><strong>Casa</strong> e <strong>Culto</strong></td>
+              <td>Usar o <strong>G.A.P.I.S.</strong> (<a href="gapis.html">/gapis</a>) nos primeiros minutos do dia para conversar com o Pai.</td>
+              <td>Buscar a Deus na intimidade do quarto e no cotidiano da família (Mateus 6.6; Deuteronômio 6.6-7, NVT).</td>
+            </tr>
+            <tr>
+              <td>🌿 A</td>
+              <td><strong>Alma</strong></td>
+              <td>Proteger o descanso emocional, mental e espiritual.</td>
+              <td><strong>Casa</strong> e <strong>Descanso Semanal</strong></td>
+              <td>Desligar telas 30 minutos antes de dormir e reservar um período semanal de pausa sem culpa.</td>
+              <td>Descansar em Cristo e encontrar n'Ele alívio para o cansaço (Mateus 11.28-30, NVT).</td>
+            </tr>
+            <tr>
+              <td>🛠️ F</td>
+              <td><strong>Força</strong></td>
+              <td>Colocar corpo, dons e trabalho a serviço de Deus e do próximo.</td>
+              <td><strong>PG</strong> e <strong>Cidade</strong></td>
+              <td>Praticar hospitalidade e ética no trabalho, servindo os colegas e a <strong>RCI</strong> (<a href="rci.html">/rci</a>).</td>
+              <td>Fazer tudo de coração, como para o Senhor, e carregar os fardos uns dos outros (Colossenses 3.23; Gálatas 6.2, NVT).</td>
+            </tr>
+            <tr>
+              <td>📖 E</td>
+              <td><strong>Entendimento</strong></td>
+              <td>Nutrir a mente com a verdade da Escritura.</td>
+              <td><strong>Culto</strong> e <strong>PG</strong></td>
+              <td>Fazer um “Café com a Palavra” (5 a 10 minutos lendo a Bíblia na NVT) e participar do PG.</td>
+              <td>Deixar que Deus transforme a nossa vida pela renovação da mente (Romanos 12.2, NVT).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="highlight-box">
+          <h3>O C.A.F.É. não é…</h3>
+          <ul>
+            <li>Uma agenda rígida cheia de cobranças</li>
+            <li>Apenas um programa de bem-estar pessoal</li>
+            <li>Uma lista de tarefas para impressionar a Deus</li>
+            <li>Uma prática solitária e individualista</li>
+            <li>Algo restrito ao domingo</li>
+          </ul>
+          <h3>O C.A.F.É. é…</h3>
+          <ul>
+            <li>Um ritmo de liberdade que serve a você</li>
+            <li>Um preparo integral para amar a Deus e servir ao próximo</li>
+            <li>Um jeito leve de responder à graça que já recebemos</li>
+            <li>Um estilo de vida afinado na comunhão da igreja</li>
+            <li>Uma fé encarnada no trabalho, no descanso e na mesa</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section" id="teologia">
+        <h2>A Teologia do C.A.F.É.: Por que isso importa</h2>
+        <p>O C.A.F.É. não é uma técnica de gestão de tempo. Ele brota do Evangelho da graça.</p>
+        <h3>1. Deus nos criou por inteiro (Fé sem divisões)</h3>
+        <p>Para Deus, não existe separação entre sagrado e comum. Sua oração pela manhã, seu descanso no fim de semana, sua ética no trabalho e o que você estuda pertencem igualmente ao Senhor.</p>
+        <h3>2. Descanso é um ato de confiança e fé</h3>
+        <p>Em uma cultura que mede o nosso valor pelo quanto produzimos, parar para descansar é declarar que o mundo continua girando nas mãos de Deus, não nas nossas.</p>
+        <h3>3. A mesa da comunidade recalibra o nosso ritmo</h3>
+        <p>Ninguém sustenta um ritmo saudável sozinho. É no <strong>Culto</strong> de domingo — através da Palavra pregada e da Mesa do Senhor — e na partilha franca do <strong>PG</strong> que o nosso coração volta para o eixo da graça.</p>
+        <h3>4. Ritmo saudável gera serviço generoso</h3>
+        <p>Não cuidamos do coração, da alma, da força e do entendimento para ficarmos fechados em nós mesmos. Quando estamos bem ancorados em Cristo, transbordamos hospitalidade e serviço para a nossa família e para a cidade.</p>
+      </section>
+
+      <section class="content-section" id="acoes">
+        <h2>As 4 Ações Práticas para Aplicar na Semana</h2>
+        <p>Para tirar o C.A.F.É. do papel e transformar em hábito leve, siga estes quatro passos:</p>
+        <div class="acoes-grid">
+          <article class="acao-card">
+            <h3>1ª Ação: Começar pelo Coração</h3>
+            <p>Amanhã cedo, antes de abrir mensagens ou notícias no celular, separe <strong>5 minutos</strong> com seu café. Leia um trecho curto da Bíblia e faça uma oração simples usando o <strong>G.A.P.I.S.</strong> (<a href="gapis.html">/gapis</a>) — agradecendo pelo dia e entregando sua rotina nas mãos do Pai.</p>
+          </article>
+          <article class="acao-card">
+            <h3>2ª Ação: Proteger a Alma</h3>
+            <p>Escolha um horário à noite para desconectar das telas e desacelerar a mente. Além disso, combine com sua família um período da semana (como a tarde de sábado ou de domingo) para o descanso verdadeiro — sem agenda corrida e sem culpa.</p>
+          </article>
+          <article class="acao-card">
+            <h3>3ª Ação: Oferecer a Força</h3>
+            <p>Encare seu trabalho, seus estudos ou o cuidado da sua casa como um lugar onde Jesus se torna visível. Escolha <strong>um gesto concreto de serviço</strong> esta semana: ouvir um colega com atenção, ajudar um vizinho ou dar um passo de amor com alguém da sua <strong>RCI</strong> (<a href="rci.html">/rci</a>).</p>
+          </article>
+          <article class="acao-card">
+            <h3>4ª Ação: Nutrir o Entendimento</h3>
+            <p>Não tente caminhar sozinho. Participe do seu <strong>PG</strong> durante a semana para conversar sobre a Bíblia de forma franca e venha celebrar no <strong>Culto</strong> de domingo, deixando a Palavra e a Mesa recalibrarem seus pensamentos.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" id="faq">
+        <h2>Perguntas Frequentes</h2>
+        <table class="faq-table">
+          <tbody>
+            <tr>
+              <td>E se minha semana virar de cabeça para baixo e eu não conseguir cumprir o ritmo?</td>
+              <td>Respire fundo e não se culpe. O C.A.F.É. é um trilho para ajudar você a caminhar, não uma régua para medir seu valor. Deus ama você por causa de Jesus. Recomece amanhã com leveza.</td>
+            </tr>
+            <tr>
+              <td>Não tenho 30 minutos livres pela manhã. O C.A.F.É. funciona para mim?</td>
+              <td>Sim! Menos é mais. Se hoje você só consegue separar 5 minutos para ler dois versículos e fazer uma frase de oração, comece por aí. A constância do vínculo importa mais que o tamanho da tarefa.</td>
+            </tr>
+            <tr>
+              <td>Como encaixar o descanso semanal com filhos pequenos ou rotina pesada?</td>
+              <td>Comece pequeno. Pode ser uma hora sem telas, um almoço sem pressa à mesa ou um passeio simples em família. O segredo é criar um espaço onde todos lembrem que Deus cuida da casa.</td>
+            </tr>
+            <tr>
+              <td>Como o C.A.F.É. se conecta com os outros guias da Academia?</td>
+              <td>Ele é o guarda-chuva da nossa rotina: no <strong>C</strong> você usa o <strong>G.A.P.I.S.</strong> (<a href="gapis.html">/gapis</a>), no <strong>F</strong> você vive a missão da <strong>RCI</strong> (<a href="rci.html">/rci</a>), e no <strong>A</strong> e <strong>E</strong> você fortalece o <strong>Cordão de Três Dobras</strong> (Casa, PG e Culto).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="content-section" id="orcacao">
+        <div class="orcacao-final">
+          <h3>Oração para Começar</h3>
+          <p>Senhor,</p>
+          <p>Obrigado porque o Teu convite não é um fardo pesado, mas um ritmo de graça e descanso para a nossa alma.</p>
+          <p>Livra-nos da pressa que rouba a nossa paz e da culpa de achar que precisamos dar conta de tudo sozinhos. Ensina-nos a amar a Ti com todo o nosso coração, alma, força e entendimento.</p>
+          <p>Que no meio da rotina de Rio Preto, cada café da manhã, cada hora de trabalho, cada pausa de descanso e cada encontro na comunidade sejam lugares onde a luz de Jesus brilha através de quem somos.</p>
+          <p>Amém.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html"><span aria-hidden="true">🏠</span><span>Início</span></a>
+    <a href="../index.html#jornada"><span aria-hidden="true">🗺️</span><span>Jornada</span></a>
+    <a href="index.html" class="active" aria-current="page"><span aria-hidden="true">📎</span><span>Recursos</span></a>
+    <a href="../sobre/index.html"><span aria-hidden="true">👤</span><span>Sobre</span></a>
+    <button class="btn btn-ghost theme-toggle" id="theme-toggle-bottom" aria-label="Alternar tema claro/escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span></button>
+  </nav>
+
+  <footer>
+    <div class="container"><p class="footer-text">Academia de Ensino Vitral · IPIB São José do Rio Preto · 2026</p></div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('theme-toggle');
+      const toggleBtnBottom = document.getElementById('theme-toggle-bottom');
+      const html = document.documentElement;
+      function applyTheme(theme) { if (theme === 'dark') { html.setAttribute('data-theme', 'dark'); document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark'); toggleBtn?.setAttribute('aria-pressed', 'true'); toggleBtnBottom?.setAttribute('aria-pressed', 'true'); document.querySelectorAll('.theme-icon').forEach(icon => { icon.textContent = '☀️'; }); } else { html.removeAttribute('data-theme'); document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light'); toggleBtn?.setAttribute('aria-pressed', 'false'); toggleBtnBottom?.setAttribute('aria-pressed', 'false'); document.querySelectorAll('.theme-icon').forEach(icon => { icon.textContent = '🌙'; }); } }
+      function toggleTheme() { const isDark = html.getAttribute('data-theme') === 'dark'; const nextTheme = isDark ? 'light' : 'dark'; html.setAttribute('data-theme', nextTheme); localStorage.setItem('theme', nextTheme); applyTheme(nextTheme); }
+      const savedTheme = localStorage.getItem('theme'); if (savedTheme) { applyTheme(savedTheme); } else { html.removeAttribute('data-theme'); toggleBtn?.setAttribute('aria-pressed', 'false'); toggleBtnBottom?.setAttribute('aria-pressed', 'false'); }
+      toggleBtn?.addEventListener('click', toggleTheme); toggleBtnBottom?.addEventListener('click', toggleTheme);
+    })();
+  </script>
+
+</body>
+</html>

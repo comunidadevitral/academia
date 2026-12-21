@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recursos · Academia de Ensino Vitral</title>
+  <meta name="description" content="Recursos para crescer na fé: Panorama Bíblico, RCI e outros materiais da Comunidade Vitral.">
+  <meta name="theme-color" content="#005F6B">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <style>
+    /* =====================================================================
+       Tokens — vivem em css/tokens.css (espelho da Marca Nova do site)
+       ===================================================================== */
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--charcoal-dark);
+      background: var(--white);
+      font-family: var(--font-sans);
+      font-size: var(--size-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* =====================================================================
+       Skip link & focus
+       ===================================================================== */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      left: 0;
+      top: 0;
+      width: auto;
+      height: auto;
+      color: var(--white);
+      background: var(--teal-primary);
+      padding: 0.5rem 0.75rem;
+      z-index: 1000;
+      border-radius: var(--radius-btn);
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-offset);
+    }
+
+    /* =====================================================================
+       Utilities
+       ===================================================================== */
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      font-weight: var(--fw-bold);
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid transparent;
+      min-height: 48px; /* área de toque ≥48dp */
+      min-width: 48px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--petroleo);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
+      will-change: transform, box-shadow;
+    }
+    .btn-primary:hover {
+      background: var(--petroleo-deep);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--petroleo);
+      color: var(--petroleo);
+    }
+    .btn-secondary:hover { background: rgba(93, 64, 55, 0.08); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--charcoal-dark);
+    }
+    .btn-ghost:hover { color: var(--sage); }
+
+    /* Theme toggle button — ícone centralizado, sem texto visível */
+    .theme-toggle {
+      padding: 0.5rem;
+      min-width: 48px;
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+    }
+    .theme-toggle .theme-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .btn[aria-disabled="true"],
+    .btn.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .btn[aria-disabled="true"]:active { transform: none; }
+
+    /* =====================================================================
+       Header (desktop) / Bottom nav (mobile)
+       ===================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-nova);
+      z-index: 100;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: var(--fw-bold);
+      font-size: 1.25rem;
+      color: var(--teal-primary);
+    }
+    .logo span { color: var(--charcoal-dark); font-weight: var(--fw-medium); }
+
+    .nav-desktop {
+      display: none;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .nav-desktop a {
+      color: var(--charcoal-dark);
+      font-weight: var(--fw-medium);
+      font-size: 0.95rem;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+    .nav-desktop a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--teal-primary);
+      transition: width var(--transition);
+    }
+    .nav-desktop a:hover::after,
+    .nav-desktop a.active::after { width: 100%; }
+
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 110;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--teal-primary);
+      border-radius: var(--radius-pill);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    /* Bottom navigation — mobile */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--white);
+      border-top: 1px solid var(--border-nova);
+      display: flex;
+      justify-content: space-around;
+      padding: 0.5rem 0;
+      z-index: 90;
+      box-shadow: var(--shadow-sm);
+    }
+    .bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.125rem;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: var(--fw-semibold);
+      padding: 0.6rem 0.5rem;
+      flex: 1;
+      min-height: 48px;
+      min-width: 48px;
+    }
+    .bottom-nav a.active,
+    .bottom-nav a:hover { color: var(--teal-primary); }
+
+    /* =====================================================================
+       Hero / Título da página
+       ===================================================================== */
+    .hero {
+      position: relative;
+      padding-top: 96px;
+      padding-bottom: 4rem;
+      background: linear-gradient(180deg, var(--sage-claro) 55%, var(--white) 100%);
+      color: var(--charcoal-dark);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      background: var(--grad-gemas);
+    }
+
+    .hero-content { max-width: 760px; margin: 0 auto; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: var(--label);
+      font-weight: var(--fw-bold);
+      color: var(--petroleo-deep);
+      background: rgba(93, 64, 55, 0.16);
+      border: 1px solid rgba(93, 64, 55, 0.35);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: var(--h1);
+      font-weight: var(--fw-bold);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.015em;
+      text-shadow: var(--shadow-sm);
+    }
+
+    .hero p {
+      font-size: var(--body);
+      color: var(--muted-nova);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    /* =====================================================================
+       Grid de cards de recursos
+       ===================================================================== */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card-recurso {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition), box-shadow var(--transition);
+      will-change: transform, box-shadow;
+    }
+    .card-recurso:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-recurso .icon { font-size: 2rem; line-height: 1; }
+    .card-recurso h3 {
+      font-size: var(--size-h3);
+      font-weight: var(--fw-bold);
+      color: var(--charcoal-dark);
+    }
+    .card-recurso .question {
+      font-size: var(--size-small);
+      font-weight: var(--fw-semibold);
+      color: var(--teal-primary);
+      margin-bottom: 0.5rem;
+    }
+    .card-recurso p {
+      font-size: 0.98rem;
+      color: var(--charcoal-dark);
+      line-height: 1.6;
+    }
+    .card-recurso .cta {
+      align-self: flex-start;
+      width: auto;
+      margin-top: auto;
+      background: var(--petroleo);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: var(--fw-bold);
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+    }
+    .card-recurso .cta:hover {
+      background: var(--petroleo-deep);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* =====================================================================
+       Rodapé
+       ===================================================================== */
+    footer {
+      border-top: 1px solid var(--border-nova);
+      padding: 3rem 0 2rem;
+      text-align: center;
+      color: var(--muted-nova);
+      font-size: var(--small);
+    }
+    .footer-text {
+      color: var(--text-secondary);
+      font-size: var(--size-small);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       Responsividade
+       ===================================================================== */
+    @media (min-width: 768px) {
+      .nav-desktop { display: flex; }
+      .nav-toggle { display: none; }
+      .bottom-nav { display: none; }
+
+      .hero { padding-top: 96px; padding-bottom: 5rem; }
+    }
+
+    @media (max-width: 767px) {
+      .hero-actions .btn { width: 100%; max-width: 300px; }
+    }
+
+    /* =====================================================================
+       Reduced motion
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+  <!-- Header (desktop) -->
+  <header>
+    <div class="container header-container">
+      <a class="logo" href="../index.html">
+        <span>Vitral</span>Academia
+      </a>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="../index.html#jornada">Jornada</a>
+        <a href="index.html" class="active" aria-current="page">Recursos</a>
+        <a href="../sobre/index.html">Sobre</a>
+        <button class="btn btn-ghost theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-content">
+      <h1>Recursos para Crescer</h1>
+      <p>Materiais que aprofundam sua jornada e servem de guia para o serviço.</p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main id="main">
+    <div class="container">
+      <!-- Grid de cards de recursos -->
+      <div class="resources-grid">
+        <!-- Card 1: Panorama Bíblico (repositório externo) -->
+        <article class="card-recurso">
+          <div class="icon">📖</div>
+          <h2>Panorama Bíblico</h2>
+          <p class="question">Para qualquer estação</p>
+          <p>Série de vídeos do Antigo ao Novo Testamento, centrada em Cristo.</p>
+          <a href="https://702bfb20.panorama-biblico-1j3.pages.dev/" class="cta btn btn-primary" target="_blank" rel="noopener noreferrer">Acessar Panorama Bíblico</a>
+        </article>
+
+        <!-- Card 2: Rede de Relacionamentos Informais (RCI) (página própria) -->
+        <article class="card-recurso">
+          <div class="icon">🤝</div>
+          <h2>Rede de Relacionamentos Informais (RCI)</h2>
+          <p class="question">Viva a missão no cotidiano</p>
+          <p>Guia prático para aplicar RCI na sua caminhada: Listar → Orar → Escolher 3 → Convidar.</p>
+          <a href="rci.html" class="cta btn btn-primary">Ver RCI na Prática</a>
+        </article>
+
+        <!-- Card 3: G.A.P.I.S. (página própria) -->
+        <article class="card-recurso">
+          <div class="icon">🙏</div>
+          <h2>G.A.P.I.S. na Prática</h2>
+          <p class="question">Oração que cabe no trânsito</p>
+          <p>Cinco movimentos de oração: Gratidão, Adoração, Perdão, Intercessão e Súplica.</p>
+          <a href="gapis.html" class="cta btn btn-primary">Ver G.A.P.I.S.</a>
+        </article>
+
+        <!-- Card 4: C.A.F.É. (página própria) -->
+        <article class="card-recurso">
+          <div class="icon">☕</div>
+          <h2>C.A.F.É. na Prática</h2>
+          <p class="question">Ritmo de graça na semana</p>
+          <p>Quatro pilares para viver com Jesus: Coração, Alma, Força e Entendimento.</p>
+          <a href="cafe.html" class="cta btn btn-primary">Ver C.A.F.É.</a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Seção: Ferramentas para o Caminho -->
+  <section class="section section-alt" id="ferramentas" scroll-margin-top="80px">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-label">Ferramentas</span>
+        <h2>Ferramentas para o Caminho</h2>
+        <p>A caminhada é dia a dia. Estas ferramentas podem acompanhar você entre os encontros — se quiser.</p>
+      </div>
+
+      <!-- Grid de boxes de ferramentas -->
+      <div class="resources-grid">
+        <!-- Box 1: Bible App (YouVersion) -->
+        <article class="card-recurso">
+          <div class="icon">📖</div>
+          <h3>Bible App (YouVersion)</h3>
+          <p class="question">A Bíblia no seu bolso</p>
+          <p>Planos de leitura e devocionais. Siga a Comunidade Vitral.</p>
+          <a href="https://www.bible.com/organizations/79172d03-a943-4051-aebf-285b525546f1" class="cta btn btn-primary" target="_blank" rel="noopener noreferrer">Baixar</a>
+        </article>
+
+        <!-- Box 2: Lectio 365 -->
+        <article class="card-recurso">
+          <div class="icon">🙏</div>
+          <h3>Lectio 365</h3>
+          <p class="question">Devocional diário</p>
+          <p>Ore com a Bíblia pela manhã, ao meio-dia e à noite.</p>
+          <a href="https://lectio365.com/pt-br/o-aplicativo/" class="cta btn btn-primary" target="_blank" rel="noopener noreferrer">Baixar</a>
+        </article>
+
+        <!-- Box 3: Vitral no Spotify -->
+        <article class="card-recurso">
+          <div class="icon">🎙️</div>
+          <h3>Vitral no Spotify</h3>
+          <p class="question">Ouça onde estiver</p>
+          <p>O canal da Comunidade Vitral para sua jornada.</p>
+          <a href="https://open.spotify.com/" class="cta btn btn-primary" target="_blank" rel="noopener noreferrer">Baixar</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom navigation (mobile) -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="../index.html">
+      <span aria-hidden="true">🏠</span>
+      <span>Início</span>
+    </a>
+    <a href="../index.html#jornada">
+      <span aria-hidden="true">🗺️</span>
+      <span>Jornada</span>
+    </a>
+    <a href="index.html" class="active" aria-current="page">
+      <span aria-hidden="true">📎</span>
+      <span>Recursos</span>
+    </a>
+    <a href="../sobre/index.html">
+      <span aria-hidden="true">👤</span>
+      <span>Sobre</span>
+    </a>
+    <button class="btn btn-ghost theme-toggle" id="theme-toggle-bottom" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">🌙</span>
+    </button>
+  </nav>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="footer-text">
+        Academia de Ensino Vitral · IPIB São José do Rio Preto · 2026
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /* Dark mode toggle — alternância clara/escuro com localStorage */
+    (function () {
+      const toggleBtn = document.getElementById('theme-toggle');
+      const toggleBtnBottom = document.getElementById('theme-toggle-bottom');
+      const html = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          html.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark');
+          toggleBtn?.setAttribute('aria-pressed', 'true');
+          toggleBtnBottom?.setAttribute('aria-pressed', 'true');
+          document.querySelectorAll('.theme-icon').forEach(icon => {
+            icon.textContent = '☀️';
+          });
+        } else {
+          html.removeAttribute('data-theme');
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
+          toggleBtn?.setAttribute('aria-pressed', 'false');
+          toggleBtnBottom?.setAttribute('aria-pressed', 'false');
+          document.querySelectorAll('.theme-icon').forEach(icon => {
+            icon.textContent = '🌙';
+          });
+        }
+      }
+
+      function toggleTheme() {
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        html.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('theme', nextTheme);
+        applyTheme(nextTheme);
+      }
+
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        applyTheme(savedTheme);
+      } else {
+        html.removeAttribute('data-theme');
+        toggleBtn?.setAttribute('aria-pressed', 'false');
+        toggleBtnBottom?.setAttribute('aria-pressed', 'false');
+      }
+
+      toggleBtn?.addEventListener('click', toggleTheme);
+      toggleBtnBottom?.addEventListener('click', toggleTheme);
+    })();
+  </script>
+
+</body>
+</html>

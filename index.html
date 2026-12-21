@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia de Ensino Vitral · Portal da Comunidade</title>
+  <meta name="description" content="Portal da Academia de Ensino da Comunidade Vitral: jornada de discipulado em 5 estações e 3 eixos — acolher, formar e enviar.">
+  <meta name="theme-color" content="#005F6B">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <style>
+    /* =====================================================================
+       Tokens — vivem em css/tokens.css (espelho da Marca Nova do site)
+       ===================================================================== */
+
+    :root {
+      /* Pesos de fonte — tokens */
+      --fw-light: 300;
+      --fw-regular: 400;
+      --fw-medium: 500;
+      --fw-semibold: 600;
+      --fw-bold: 700;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--charcoal-dark);
+      background: var(--white);
+      font-family: var(--font-sans);
+      font-size: var(--size-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* =====================================================================
+       Skip link & focus
+       ===================================================================== */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      left: 0;
+      top: 0;
+      width: auto;
+      height: auto;
+      color: var(--white);
+      background: var(--teal-primary);
+      padding: 0.5rem 0.75rem;
+      z-index: 1000;
+      border-radius: var(--radius-btn);
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-offset);
+    }
+
+    /* =====================================================================
+       Utilities
+       ===================================================================== */
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      font-weight: var(--fw-bold);
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid transparent;
+      min-height: 48px; /* área de toque ≥48dp */
+      min-width: 48px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--petroleo);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-primary:hover {
+      background: var(--petroleo-deep);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--petroleo);
+      color: var(--petroleo);
+    }
+    .btn-secondary:hover { background: rgba(93, 64, 55, 0.08); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--charcoal-dark);
+    }
+    .btn-ghost:hover { color: var(--sage); }
+
+    /* Theme toggle button — ícone centralizado, sem texto visível */
+    .theme-toggle {
+      padding: 0.5rem;
+      min-width: 48px;
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+    }
+    .theme-toggle .theme-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .btn[aria-disabled="true"],
+    .btn.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .btn[aria-disabled="true"]:active { transform: none; }
+
+    /* =====================================================================
+       Header (desktop) / Bottom nav (mobile)
+       ===================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-nova);
+      z-index: 100;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: var(--fw-bold);
+      font-size: 1.25rem;
+      color: var(--teal-primary);
+    }
+    .logo span { color: var(--charcoal-dark); font-weight: var(--fw-medium); }
+
+    .nav-desktop {
+      display: none;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .nav-desktop a {
+      color: var(--charcoal-dark);
+      font-weight: var(--fw-medium);
+      font-size: 0.95rem;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+    .nav-desktop a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--teal-primary);
+      transition: width var(--transition);
+    }
+    .nav-desktop a:hover::after,
+    .nav-desktop a.active::after { width: 100%; }
+
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 110;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--teal-primary);
+      border-radius: var(--radius-pill);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    /* Bottom navigation — mobile */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--white);
+      border-top: 1px solid var(--border-nova);
+      display: flex;
+      justify-content: space-around;
+      padding: 0.5rem 0;
+      z-index: 90;
+      box-shadow: var(--shadow-sm);
+    }
+    .bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.125rem;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: var(--fw-semibold);
+      padding: 0.6rem 0.5rem;
+      flex: 1;
+      min-height: 48px;
+      min-width: 48px;
+    }
+    .bottom-nav a.active,
+    .bottom-nav a:hover { color: var(--teal-primary); }
+
+    /* =====================================================================
+       Hero
+       ===================================================================== */
+    .hero {
+      position: relative;
+      padding-top: 96px;
+      padding-bottom: 4rem;
+      background: linear-gradient(180deg, var(--sage-claro) 55%, var(--white) 100%);
+      color: var(--charcoal-dark);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Assinatura da marca: tira de 4 gemas do vitral */
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      background: var(--grad-gemas);
+    }
+
+    .hero-content { max-width: 760px; margin: 0 auto; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: var(--label);
+      font-weight: var(--fw-bold);
+      color: var(--petroleo-deep);
+      background: rgba(93, 64, 55, 0.16);
+      border: 1px solid rgba(93, 64, 55, 0.35);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: var(--h1);
+      font-weight: var(--fw-bold);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.015em;
+      text-shadow: var(--shadow-sm); /* garante legibilidade sobre gradiente */
+    }
+
+    .hero p {
+      font-size: var(--body);
+      color: var(--muted-nova);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* =====================================================================
+       Seções
+       ===================================================================== */
+    .section { padding: var(--section) 0; scroll-margin-top: 80px; }
+
+    /* Banda alternada clara — mesmo ritmo do site */
+    .section-alt {
+      background: var(--sage-claro);
+      border-top: 1px solid var(--border-nova);
+      border-bottom: 1px solid var(--border-nova);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-label {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: var(--label);
+      font-weight: var(--fw-bold);
+      color: var(--petroleo);
+      margin-bottom: 0.75rem;
+    }
+    .section-title h2 {
+      font-size: var(--h2);
+      font-weight: var(--fw-bold);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    .section-title p {
+      color: var(--muted-nova);
+      font-size: var(--body);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       Jornada — 5 estações (sequência base → topo)
+       ===================================================================== */
+    .stations-wrapper { max-width: 900px; margin: 0 auto; }
+
+    .eixo-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 3rem 0 1.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius-pill);
+      background: var(--sage-tint);
+      font-size: var(--size-small);
+      font-weight: var(--fw-bold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--teal-primary);
+      max-width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid transparent;
+    }
+    .eixo-1 { border-color: var(--eixo-1); }
+    .eixo-2 { border-color: var(--eixo-2); }
+    .eixo-3 { border-color: var(--eixo-3); }
+
+    .station {
+      display: grid;
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 0.875rem;
+      padding: 2rem 1.5rem;
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition), box-shadow var(--transition);
+      will-change: transform, box-shadow;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .station-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.375rem;
+      min-width: 0;
+    }
+
+    .station-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Identificação cromática da estação: a gema tinge o círculo do ícone.
+       Uso como acento (nunca como cor de texto). */
+    .station-1 { --accent: var(--esmeralda); }
+    .station-2 { --accent: var(--petroleo); }
+    .station-3 { --accent: var(--safira); }
+    .station-4 { --accent: var(--ambar); }
+    .station-5 { --accent: var(--rubi); }
+
+    .station::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to right, rgba(255,255,255,0.5), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
+    }
+
+    .station:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lg);
+    }
+    .station:hover::before { opacity: 1; }
+
+    .station.is-current {
+      box-shadow: 0 0 0 2px var(--petroleo), 0 12px 28px rgba(62, 39, 35, 0.12);
+    }
+    .station.is-current::before { opacity: 1; background: rgba(93, 64, 55, 0.06); }
+
+    .station.is-completed {
+      opacity: 0.85;
+      box-shadow: 0 0 0 2px var(--sage-lighter);
+    }
+
+    .station .icon {
+      position: relative;
+      z-index: 0;
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      font-size: 1.9rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .station .icon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 50%;
+      background: var(--accent, var(--sage));
+      opacity: 0.14;
+    }
+    .station.is-current .icon::before { opacity: 0.22; }
+
+    .station h4 {
+      font-size: var(--h3);
+      font-weight: var(--fw-bold);
+      color: var(--charcoal-dark);
+      line-height: 1.25;
+    }
+
+    .station .question {
+      font-size: 1.05rem;
+      font-weight: var(--fw-semibold);
+      color: var(--petroleo);
+    }
+
+    .station .fruto {
+      font-size: var(--small);
+      font-weight: var(--fw-semibold);
+      color: var(--muted-nova);
+      line-height: 1.4;
+    }
+
+    .station .description {
+      font-size: var(--body);
+      color: var(--charcoal-dark);
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    .station .duracao {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: var(--sage-claro);
+      color: var(--petroleo);
+      padding: 0.375rem 0.875rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--small);
+      font-weight: var(--fw-semibold);
+      white-space: nowrap;
+    }
+
+    .station .cta {
+      width: 100%;
+      max-width: 280px;
+      background: var(--sage-claro);
+      color: var(--petroleo);
+      font-weight: var(--fw-bold);
+      white-space: nowrap;
+    }
+    .station .cta:hover { background: var(--sage); color: var(--white); }
+    .station .cta[disabled] {
+      background: var(--sage-claro);
+      color: var(--charcoal-dark);
+      border: 1px dashed var(--sage);
+      opacity: 1;
+      cursor: not-allowed;
+    }
+    .station .cta[disabled]:hover { background: var(--sage-claro); color: var(--charcoal-dark); }
+
+    /* Ciclo da Graça */
+    .grace-cycle {
+      text-align: center;
+      margin: 3rem 0 1rem;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(93, 64, 55, 0.1);
+      border-radius: var(--radius-card);
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .grace-cycle .arrow {
+      font-size: 2.5rem;
+      color: rgba(93, 64, 55, 0.35);
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+    .grace-cycle p {
+      font-size: 0.95rem;
+      color: var(--charcoal-dark);
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    /* =====================================================================
+       Dashboard / Trilhas (grid de cards, sem aninhamento desnecessário)
+       ===================================================================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card-recurso {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card-recurso:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-recurso .icon { font-size: 2rem; line-height: 1; }
+    .card-recurso h3 {
+      font-size: var(--size-h3);
+      font-weight: var(--fw-bold);
+      color: var(--charcoal-dark);
+    }
+    .card-recurso .question {
+      font-size: var(--size-small);
+      font-weight: var(--fw-semibold);
+      color: var(--teal-primary);
+      margin-bottom: 0.5rem;
+    }
+    .card-recurso p {
+      font-size: 0.98rem;
+      color: var(--charcoal-dark);
+      line-height: 1.6;
+    }
+    .card-recurso .cta {
+      align-self: flex-start;
+      width: auto;
+      margin-top: auto;
+      background: var(--petroleo);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: var(--fw-bold);
+      padding: 13px 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+    }
+    .card-recurso .cta:hover {
+      background: var(--petroleo-deep);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* =====================================================================
+       Rodapé
+       ===================================================================== */
+    footer {
+      border-top: 1px solid var(--border-nova);
+      padding: 3rem 0 2rem;
+      text-align: center;
+      color: var(--muted-nova);
+      font-size: var(--small);
+    }
+    .footer-text {
+      color: var(--text-secondary);
+      font-size: var(--size-small);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       Responsividade
+       ===================================================================== */
+    @media (min-width: 768px) {
+      .nav-desktop { display: flex; }
+      .nav-toggle { display: none; }
+      .bottom-nav { display: none; }
+
+      .hero { padding-top: 96px; padding-bottom: 5rem; }
+      .section { padding: 6rem 0; }
+
+      .hero-actions { flex-direction: row; justify-content: center; }
+      .hero-actions .btn { min-width: 220px; }
+
+      .station {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        justify-items: start;
+        gap: 1.75rem;
+        padding: 2rem;
+        text-align: left;
+      }
+      .station .icon { font-size: 2.2rem; width: 76px; height: 76px; }
+      .station-body { align-items: flex-start; }
+      .station-meta { flex-direction: column; align-items: stretch; margin-top: 0; }
+      .station .cta { width: 100%; max-width: none; }
+
+      .eixo-label { margin-left: 0; margin-right: 0; }
+    }
+
+    @media (max-width: 767px) {
+      .hero-actions .btn { width: 100%; max-width: 300px; }
+      .station { padding: 1.75rem 1.25rem; gap: 0.875rem; }
+      .station h4 { font-size: 1.5rem; }
+      .station .question { font-size: 1rem; }
+      .station .icon { font-size: 1.8rem; width: 64px; height: 64px; }
+    }
+
+    /* =====================================================================
+       Reduced motion
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+  <!-- Header (desktop) -->
+  <header>
+    <div class="container header-container">
+      <a class="logo" href="index.html">
+        <span>Vitral</span>Academia
+      </a>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="index.html" class="active" aria-current="page">Início</a>
+        <a href="index.html#jornada">Jornada</a>
+        <a href="recursos/index.html">Recursos</a>
+        <a href="sobre/index.html">Sobre</a>
+        <button class="btn btn-ghost theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-content">
+      <h1>Bem-vindo à Academia de Ensino Vitral</h1>
+      <p>Descubra quem você é em Cristo e dê os próximos passos em sua jornada de discipulado, acompanhado pela comunidade.</p>
+      <div class="hero-actions">
+        <a href="#jornada" class="btn btn-primary">Explorar a Jornada</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main id="main">
+
+    <!-- Jornada: 5 estações -->
+    <section class="section" id="jornada">
+      <div class="container">
+        <div class="section-title">
+          <h2>Nossa Jornada de Discipulado</h2>
+          <p>Uma caminhada no seu ritmo, em 5 estações conectadas e guiada por 3 eixos. A mesa está posta — você não caminha sozinho.</p>
+        </div>
+
+        <!-- Eixo 1 -->
+        <h3 class="eixo-label eixo-1">🟢 Eixo 1 · Acolher &amp; Pertencer</h3>
+
+        <article class="station station-1 is-current" aria-label="Estação 1 — Trilha de Novos">
+          <div class="icon">🌱</div>
+          <div class="station-body">
+            <h4>Estação 1 · Trilha de Novos</h4>
+            <p class="question">Quem sou eu?</p>
+            <p class="fruto">Filho · alguém que sabe quem é em Deus</p>
+            <p class="description">Comece sua jornada descobrindo sua identidade em Cristo e o pertencimento à mesa de iguais.</p>
+          </div>
+          <div class="station-meta">
+            <span class="duracao">9 encontros</span>
+            <button type="button" class="cta btn btn-primary" disabled>Começar</button>
+          </div>
+        </article>
+
+        <!-- Eixo 2 -->
+        <h3 class="eixo-label eixo-2">🔵 Eixo 2 · Formar &amp; Enraizar</h3>
+
+        <article class="station station-2" aria-label="Estação 2 — Praticando o Caminho">
+          <div class="icon">🌿</div>
+          <div class="station-body">
+            <h4>Estação 2 · Praticando o Caminho</h4>
+            <p class="question">Como vivo?</p>
+            <p class="fruto">Servo · alguém que pratica os caminhos de Jesus</p>
+            <p class="description">Desenvolva práticas espirituais e caráter no cotidiano em 17 passos divididos em 2 etapas.</p>
+          </div>
+          <div class="station-meta">
+            <span class="duracao">17 passos</span>
+            <button type="button" class="cta btn btn-primary" disabled>Acessar</button>
+          </div>
+        </article>
+
+        <article class="station station-3" aria-label="Estação 3 — Fundamentos da Fé">
+          <div class="icon">🌳</div>
+          <div class="station-body">
+            <h4>Estação 3 · Fundamentos da Fé</h4>
+            <p class="question">O que creio?</p>
+            <p class="fruto">Mordomo · alguém que compreende e ensina a fé</p>
+            <p class="description">Aprofunde a base bíblica (NVT), os Cinco Solas, a Confissão de Westminster e os 4 Atos da grande história de Deus em 8 encontros abertos ao diálogo.</p>
+          </div>
+          <div class="station-meta">
+            <span class="duracao">8 passos</span>
+            <button type="button" class="cta btn btn-primary" disabled>Acessar</button>
+          </div>
+        </article>
+
+        <!-- Eixo 3 -->
+        <h3 class="eixo-label eixo-3">🔴 Eixo 3 · Enviar &amp; Multiplicar</h3>
+
+        <article class="station station-4" aria-label="Estação 4 — Serviço &amp; Gestão">
+          <div class="icon">🪣🧹</div>
+          <div class="station-body">
+            <h4>Estação 4 · Serviço &amp; Gestão</h4>
+            <p class="question">Como sirvo com meus dons e limites?</p>
+            <p class="fruto">Mordomo na Casa / Coordenador · exercício prático da mordomia com limites e descanso</p>
+            <p class="description">Desenvolva liderança servicial e cuidado prático em 4 frentes: Acolhimento, Logística, Experiência e Ensino &amp; Membresia (IPIB).</p>
+          </div>
+          <div class="station-meta">
+            <span class="duracao">4 frentes</span>
+            <button type="button" class="cta btn btn-primary" disabled>Acessar</button>
+          </div>
+        </article>
+
+        <article class="station station-5" aria-label="Estação 5 — Multiplicação &amp; Envio">
+          <div class="icon">🤝✨</div>
+          <div class="station-body">
+            <h4>Estação 5 · Multiplicação &amp; Envio</h4>
+            <p class="question">Como cuido do vitral para outros?</p>
+            <p class="fruto">Multiplicador / Facilitador · quem forma novos filhos, servos e mordomos</p>
+            <p class="description">Esperança e cidade, casa e trabalho como mesa, pastoreio de PGs, mentoria 5:1 e cuidado com quem cuida dentro da governança presbiteriana. Conteúdo em breve.</p>
+          </div>
+          <div class="station-meta">
+            <span class="duracao">5 passos · Em breve</span>
+            <button type="button" class="cta btn btn-primary" disabled>5 passos · Em breve</button>
+          </div>
+        </article>
+
+        <!-- Ciclo da Graça -->
+        <div class="grace-cycle">
+          <div class="arrow" aria-hidden="true">⤵️</div>
+          <p>Quem é acolhido à mesa volta para puxar a cadeira para o próximo.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom navigation (mobile) -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html" class="active" aria-current="page">
+      <span aria-hidden="true">🏠</span>
+      <span>Início</span>
+    </a>
+    <a href="index.html#jornada">
+      <span aria-hidden="true">🗺️</span>
+      <span>Jornada</span>
+    </a>
+    <a href="recursos/index.html">
+      <span aria-hidden="true">📎</span>
+      <span>Recursos</span>
+    </a>
+    <a href="sobre/index.html">
+      <span aria-hidden="true">👤</span>
+      <span>Sobre</span>
+    </a>
+    <button class="btn btn-ghost theme-toggle" id="theme-toggle-bottom" aria-label="Alternar tema claro/escuro" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">🌙</span>
+    </button>
+  </nav>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="footer-text">
+        Academia de Ensino Vitral · IPIB São José do Rio Preto · 2026
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /* Ativa link do bottom-nav ao clicar */
+    const navLinks = document.querySelectorAll('.bottom-nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function () {
+        navLinks.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    /* Menu toggle (placeholder — comportamento simples) */
+    const navToggle = document.querySelector('.nav-toggle');
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!expanded));
+      });
+    }
+
+    /* =====================================================================
+       Dark mode toggle — alternância clara/escuro com localStorage
+       ===================================================================== */
+    (function () {
+      const toggleBtn = document.getElementById('theme-toggle');
+      const toggleBtnBottom = document.getElementById('theme-toggle-bottom');
+      const html = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          html.setAttribute('data-theme', 'dark');
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark');
+          toggleBtn?.setAttribute('aria-pressed', 'true');
+          toggleBtnBottom?.setAttribute('aria-pressed', 'true');
+          document.querySelectorAll('.theme-icon').forEach(icon => {
+            icon.textContent = '☀️';
+          });
+        } else {
+          html.removeAttribute('data-theme');
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
+          toggleBtn?.setAttribute('aria-pressed', 'false');
+          toggleBtnBottom?.setAttribute('aria-pressed', 'false');
+          document.querySelectorAll('.theme-icon').forEach(icon => {
+            icon.textContent = '🌙';
+          });
+        }
+      }
+
+      function toggleTheme() {
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        html.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('theme', nextTheme);
+        applyTheme(nextTheme);
+      }
+
+      // Inicializa com preferência salva ou modo claro (padrão)
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        applyTheme(savedTheme);
+      } else {
+        html.removeAttribute('data-theme');
+        toggleBtn?.setAttribute('aria-pressed', 'false');
+        toggleBtnBottom?.setAttribute('aria-pressed', 'false');
+      }
+
+      toggleBtn?.addEventListener('click', toggleTheme);
+      toggleBtnBottom?.addEventListener('click', toggleTheme);
+    })();
+  </script>
+
+</body>
+</html>

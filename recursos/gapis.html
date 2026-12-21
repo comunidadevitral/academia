@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G.A.P.I.S. — Academia de Ensino Vitral</title>
+  <meta name="description" content="Guia rápido de oração G.A.P.I.S. (Gratidão, Adoração, Perdão, Intercessão e Súplica) para discípulos da Comunidade Vitral.">
+  <meta name="theme-color" content="#005F6B">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font-sans); font-size: 16px; line-height: 1.5; scroll-behavior: smooth; }
+    body { color: var(--charcoal-dark); background: var(--white); font-family: var(--font-sans); font-size: var(--size-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; } ul { list-style: none; } img { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { left: 0; top: 0; width: auto; height: auto; color: var(--white); background: var(--teal-primary); padding: 0.5rem 0.75rem; z-index: 1000; border-radius: var(--radius-btn); }
+    :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 13px 26px; border-radius: var(--radius); font-weight: var(--fw-bold); font-family: inherit; font-size: 0.98rem; cursor: pointer; transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.15s ease, box-shadow 0.15s ease; border: 1px solid transparent; min-height: 48px; min-width: 48px; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--petroleo); color: var(--white); box-shadow: var(--shadow-md); will-change: transform, box-shadow; }
+    .btn-primary:hover { background: var(--petroleo-deep); box-shadow: var(--shadow-lg); }
+    .btn-secondary { background: transparent; border-color: var(--petroleo); color: var(--petroleo); }
+    .btn-secondary:hover { background: rgba(93, 64, 55, 0.08); }
+    .btn-ghost { background: transparent; color: var(--charcoal-dark); }
+    .btn-ghost:hover { color: var(--sage); }
+    .theme-toggle { padding: 0.5rem; min-width: 48px; min-height: 48px; display: grid; place-items: center; }
+    .theme-toggle .theme-icon { font-size: 1.2rem; line-height: 1; }
+    .btn[aria-disabled="true"], .btn.disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+    .btn[aria-disabled="true"]:active { transform: none; }
+    header { position: fixed; top: 0; width: 100%; background: var(--header-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-nova); z-index: 100; }
+    .header-container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: var(--fw-bold); font-size: 1.25rem; color: var(--teal-primary); }
+    .logo span { color: var(--charcoal-dark); font-weight: var(--fw-medium); }
+    .nav-desktop { display: none; gap: 1.75rem; align-items: center; }
+    .nav-desktop a { color: var(--charcoal-dark); font-weight: var(--fw-medium); font-size: 0.95rem; padding: 0.5rem 0; position: relative; }
+    .nav-desktop a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--teal-primary); transition: width var(--transition); }
+    .nav-desktop a:hover::after, .nav-desktop a.active::after { width: 100%; }
+    .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 48px; height: 48px; background: transparent; border: none; cursor: pointer; padding: 0; z-index: 110; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--teal-primary); border-radius: var(--radius-pill); transition: transform var(--transition), opacity var(--transition); }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--white); border-top: 1px solid var(--border-nova); display: flex; justify-content: space-around; padding: 0.5rem 0; z-index: 90; box-shadow: var(--shadow-sm); }
+    .bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; color: var(--text-secondary); font-size: 0.75rem; font-weight: var(--fw-semibold); padding: 0.6rem 0.5rem; flex: 1; min-height: 48px; min-width: 48px; }
+    .bottom-nav a.active, .bottom-nav a:hover { color: var(--teal-primary); }
+    .hero { position: relative; padding-top: 96px; padding-bottom: 4rem; background: linear-gradient(180deg, var(--sage-claro) 55%, var(--white) 100%); color: var(--charcoal-dark); text-align: center; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--grad-gemas); }
+    .hero-content { max-width: 760px; margin: 0 auto; }
+    .hero-eyebrow { display: inline-block; text-transform: uppercase; letter-spacing: 0.16em; font-size: var(--label); font-weight: var(--fw-bold); color: var(--petroleo-deep); background: rgba(93, 64, 55, 0.16); border: 1px solid rgba(93, 64, 55, 0.35); padding: 6px 14px; border-radius: var(--radius-pill); margin-bottom: 1.2rem; }
+    .hero h1 { font-size: var(--h1); font-weight: var(--fw-bold); line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.015em; text-shadow: var(--shadow-sm); }
+    .hero p { font-size: var(--body); color: var(--muted-nova); line-height: 1.6; margin-bottom: 2rem; }
+    .content-section { padding: var(--section) 0; }
+    .content-section h2 { font-size: var(--h2); font-weight: var(--fw-bold); color: var(--petroleo); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+    .content-section p { font-size: var(--body); color: var(--charcoal-dark); line-height: 1.6; margin-bottom: 1.25rem; }
+    .content-section blockquote { border: 1px solid var(--border-nova); margin: 1.5rem 0; padding: 1rem 1.5rem; background: var(--sage-claro); border-radius: var(--radius); font-size: var(--body); font-style: italic; color: var(--charcoal-dark); }
+    .content-section table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+    .content-section th, .content-section td { border: 1px solid var(--border-nova); padding: 0.75rem; text-align: left; }
+    .content-section th { background: var(--sage-claro); font-weight: var(--fw-bold); color: var(--petroleo); }
+    .content-section .highlight-box { background: var(--sage-claro); border-radius: var(--radius); padding: 1.5rem; margin: 2rem 0; border: 1px solid var(--border-nova); }
+    .content-section .tip { background: rgba(93, 64, 55, 0.08); border: 1px dashed rgba(93, 64, 55, 0.25); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.5rem 0; font-size: 0.98rem; }
+    .content-section h3 { font-size: var(--h3); font-weight: var(--fw-bold); color: var(--petroleo); margin-top: 2rem; margin-bottom: 1rem; letter-spacing: -0.02em; }
+    .content-section h4 { font-size: var(--body); font-weight: var(--fw-bold); color: var(--petroleo-deep); margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    .gapis-table td:first-child, .gapis-table th:first-child { text-align: center; font-size: 1.5rem; }
+    .acoes-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .acao-card { border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-md); padding: 1.75rem; border: 1px solid var(--border-nova); }
+    .acao-card h3 { font-size: var(--h3); font-weight: var(--fw-bold); color: var(--petroleo); margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .acao-card p { font-size: var(--body); color: var(--charcoal-dark); line-height: 1.6; margin-bottom: 1rem; }
+    .acao-card ol { padding-left: 1.25rem; margin-bottom: 1rem; }
+    .acao-card li { font-size: var(--body); color: var(--charcoal-dark); line-height: 1.6; margin-bottom: 0.5rem; }
+    .faq-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .faq-table td { border: 1px solid var(--border-nova); padding: 0.75rem; font-size: var(--body); vertical-align: top; }
+    .faq-table td:first-child { font-weight: var(--fw-bold); color: var(--petroleo); width: 30%; background: var(--sage-claro); }
+    .orcacao-final { background: var(--sage-claro); border-radius: var(--radius); padding: 2rem; margin: 3rem 0; border: 1px solid var(--border-nova); }
+    .orcacao-final p { font-size: var(--body); color: var(--charcoal-dark); line-height: 1.6; margin-bottom: 1rem; }
+    .assinatura-final { margin-top: 3rem; text-align: center; color: var(--muted-nova); font-size: var(--small); }
+    .signature-text { font-size: var(--small); font-style: normal; color: var(--muted-nova); }
+    footer { border-top: 1px solid var(--border-nova); padding: 3rem 0 2rem; text-align: center; color: var(--muted-nova); font-size: var(--small); }
+    .footer-text { color: var(--text-secondary); font-size: var(--size-small); text-align: center; }
+    @media (min-width: 768px) { .nav-desktop { display: flex; } .nav-toggle { display: none; } .bottom-nav { display: none; } .hero { padding-top: 96px; padding-bottom: 5rem; } .content-section { padding: var(--section) 0; } .acoes-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 767px) { .content-section h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+  <header>
+    <div class="container header-container">
+      <a class="logo" href="index.html"><span>Vitral</span>Academia</a>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="../index.html#jornada">Jornada</a>
+        <a href="index.html" class="active" aria-current="page">Recursos</a>
+        <a href="../sobre/index.html">Sobre</a>
+        <button class="btn btn-ghost theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span></button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="container hero-content">
+      <h1>G.A.P.I.S. na Prática</h1>
+      <p>A oração que cabe no trânsito — conversando com Deus no dia a dia.</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+
+      <section class="content-section" id="inicial">
+        <p>Amigo, amiga,</p>
+        <p>Muitas vezes a gente quer orar, mas trava. Não sabe por onde começar, fica preso a palavras difíceis ou acha que precisa de horas livres e de um cenário perfeito para ser ouvido por Deus.</p>
+        <p>Na Vitral, acreditamos que a oração não é uma obrigação pesada, mas uma <strong>conversa sincera</strong> com um Pai que já nos ama. E conversa boa cabe tanto na quietude do início da manhã quanto no trânsito de São José do Rio Preto, na fila do supermercado ou no intervalo do café.</p>
+        <p>Uma coisa importante: <strong>você é Mordomo</strong> — isso é quem você é diante de Deus. Orar não é uma tarefa a mais na sua lista para tentar ganhar pontos com o Criador. É um respiro que flui naturalmente de quem já foi acolhido pela graça.</p>
+        <p>Este guia vai ajudar você a entender o propósito e a colocar em prática o <strong>G.A.P.I.S.</strong> (Gratidão, Adoração, Perdão, Intercessão e Súplica). Ele aprofunda o que vivemos na Estação 2.2 da nossa Trilha, conectando a profundidade da Palavra com a leveza da vida cotidiana.</p>
+        <p>Vamos juntos?</p>
+        <blockquote>“Orem sem cessar.”<br><span class="signature-text">— 1 Tessalonicenses 5.17, NVT</span></blockquote>
+        <blockquote>“Não andem ansiosos por coisa alguma; antes, em tudo, pela oração e súplica, com ações de graças, apresentem seus pedidos a Deus.”<br><span class="signature-text">— Filipenses 4.6, NVT</span></blockquote>
+      </section>
+
+      <section class="content-section" id="o-que-e">
+        <h2>O que é o G.A.P.I.S.?</h2>
+        <p><strong>G.A.P.I.S.</strong> é um roteiro simples com cinco movimentos de oração: <strong>Gratidão, Adoração, Perdão, Intercessão e Súplica</strong>.</p>
+        <p>Ele funciona como uma ponte entre dois momentos essenciais da nossa vida espiritual:</p>
+        <ol>
+          <li><strong>O tempo de quietude (o alicerce):</strong> aqueles minutos em que abrimos a Bíblia e deixamos Deus falar primeiro ao nosso coração.</li>
+          <li><strong>As frases de bolso (as faíscas do dia):</strong> orações curtas, de 3 a 5 palavras, que mantêm o diálogo vivo no semáforo, no trabalho ou em casa, sem substituir a profundidade do nosso encontro com a Palavra.</li>
+        </ol>
+        <p>O G.A.P.I.S. também é a ferramenta prática para viver o “C” (Coração) do nosso ritmo <strong>C.A.F.É.</strong> (Coração, Alma, Força e Entendimento) e fortalecer a sua caminhada nos três ambientes do <strong>Cordão de Três Dobras</strong> (Casa, PG e Culto).</p>
+
+        <table class="gapis-table">
+          <thead>
+            <tr>
+              <th>Letra</th>
+              <th>Movimento</th>
+              <th>O que significa</th>
+              <th>Exemplos de Frases de Bolso</th>
+              <th>Sustentação Bíblica (NVT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>💝 G</td>
+              <td><strong>Gratidão</strong></td>
+              <td>Agradecer a Deus por sinais concretos da sua bondade no dia.</td>
+              <td>“Obrigado por este café.” / “Valeu pelo descanso.”</td>
+              <td>Ações de graças em todas as circunstâncias (1Ts 5.18, NVT).</td>
+            </tr>
+            <tr>
+              <td>🙌 A</td>
+              <td><strong>Adoração</strong></td>
+              <td>Declarar quem Deus é, tirando o centro de nós e colocando n'Ele.</td>
+              <td>“Tu és fiel.” / “Meu Refúgio.” / “Tu és bom.”</td>
+              <td>Adorar ao Pai em espírito e em verdade (Jo 4.23, NVT).</td>
+            </tr>
+            <tr>
+              <td>🙏 P</td>
+              <td><strong>Perdão</strong></td>
+              <td>Reconhecer nossas falhas com honestidade e descansar no perdão de Cristo.</td>
+              <td>“Perdoa minha impaciência.” / “Tem misericórdia.”</td>
+              <td>Confessar os pecados confiando na fidelidade de Deus (1Jo 1.9, NVT).</td>
+            </tr>
+            <tr>
+              <td>🤲 I</td>
+              <td><strong>Intercessão</strong></td>
+              <td>Colocar a vida de outras pessoas diante de Deus com amor.</td>
+              <td>“Cuida do meu amigo.” / “Abençoa minha família.”</td>
+              <td>Fazer súplicas e intercessões por todos (1Tm 2.1, NVT).</td>
+            </tr>
+            <tr>
+              <td>🕯️ S</td>
+              <td><strong>Súplica</strong></td>
+              <td>Apresentar nossas próprias dores, dúvidas e desafios ao Pai.</td>
+              <td>“Dá-me sabedoria hoje.” / “Sustenta meu coração.”</td>
+              <td>Apresentar nossos pedidos a Deus sem ansiedade (Fp 4.6, NVT).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="highlight-box">
+          <h3>O G.A.P.I.S. não é…</h3>
+          <ul>
+            <li>Uma fórmula mágica ou mantra rápido</li>
+            <li>Um teste de vocabulário religioso</li>
+            <li>Um substituto para ler a Bíblia</li>
+            <li>Apenas para momentos tranquilos</li>
+            <li>Uma prática isolada</li>
+          </ul>
+          <h3>O G.A.P.I.S. é…</h3>
+          <ul>
+            <li>Um convite para uma conversa completa e sincera com o Pai</li>
+            <li>Honestidade com as suas próprias palavras e emoções</li>
+            <li>A nossa resposta viva ao que Deus já nos disse na Palavra</li>
+            <li>Um abrigo tanto na alegria quanto no cansaço e na dor</li>
+            <li>Uma cultura de oração que vivemos juntos na igreja e na cidade</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="content-section" id="teologia">
+        <h2>A Teologia do G.A.P.I.S.: Por que isso importa</h2>
+        <p>O G.A.P.I.S. não é uma técnica de produtividade espiritual. Ele nasce do coração do Evangelho.</p>
+        <h3>1. Deus fala primeiro; nós respondemos</h3>
+        <p>Na fé cristã, a oração não começa em nós, mas em Deus. Ele toma a iniciativa de falar conosco através da Bíblia, e o G.A.P.I.S. nos ajuda a responder ao que ouvimos — seja agradecendo por uma promessa, adorando quem Ele é ou confessando onde falhamos.</p>
+        <h3>2. O acesso já está aberto (Graça antes de esforço)</h3>
+        <p>Você não precisa de intermediários nem de discursos ensaiados para falar com Deus. Por causa de Jesus, a porta está aberta. Não oramos para convencer Deus a nos amar; oramos porque Ele já nos amou primeiro e nos adotou como filhos.</p>
+        <h3>3. Sinceridade nas alegrias e nas cicatrizes</h3>
+        <p>Cada um de nós é como um fragmento de vidro colorido — cheio de marcas, histórias e imperfeições. Na oração, Deus não espera que você esconda suas feridas ou finja estar tudo bem. O G.A.P.I.S. acolhe tanto a celebração do café quentinho quanto o lamento sincero nos dias de luto, ansiedade ou crise.</p>
+        <h3>4. Fé encarnada no cotidiano e na aliança</h3>
+        <p>Orar sem cessar significa entrelaçar a presença de Deus nas coisas comuns: no trabalho, na mesa de jantar em família e na comunhão com os irmãos. Aprendemos a orar juntos — no PG, na sala de casa com os filhos e no culto dominical.</p>
+      </section>
+
+      <section class="content-section" id="acoes">
+        <h2>As 4 Ações Práticas para Aplicar Hoje</h2>
+        <p>Para tirar o G.A.P.I.S. da teoria e transformar em hábito natural, siga estes quatro passos simples:</p>
+        <div class="acoes-grid">
+          <article class="acao-card">
+            <h3>1ª Ação: Ancorar na Palavra e no Ritmo do Dia</h3>
+            <p>Reserve <strong>5 a 10 minutos</strong> em um momento tranquilo (como no início da manhã) para ler um trecho curto da Bíblia e passar pelas cinco letras do G.A.P.I.S. Depois, escolha <strong>um gatilho do seu dia</strong> — o semáforo vermelho em Rio Preto, a fila do mercado ou o intervalo do café — para retomar a conversa.</p>
+          </article>
+          <article class="acao-card">
+            <h3>2ª Ação: Usar Frases de Bolso com a Sua Voz</h3>
+            <p>Não tente imitar o jeito de orar de outras pessoas. Crie frases curtas, de 3 a 5 palavras, com o seu próprio sotaque.</p>
+            <ul>
+              <li><strong>G (Gratidão):</strong> “Pai, obrigado pela vida da minha família.”</li>
+              <li><strong>A (Adoração):</strong> “Senhor, Tu estás no controle hoje.”</li>
+              <li><strong>P (Perdão):</strong> “Perdoa minha pressa e falta de paciência.”</li>
+              <li><strong>I (Intercessão):</strong> “Alcança o coração do [nome do amigo].”</li>
+              <li><strong>S (Súplica):</strong> “Dá-me paz para enfrentar essa decisão.”</li>
+            </ul>
+            <div class="tip"><strong>Dica:</strong> Salve suas frases favoritas nas notas do celular ou cole um lembrete onde você sempre olha.</div>
+          </article>
+          <article class="acao-card">
+            <h3>3ª Ação: Viver a Oração nos 3 Elos</h3>
+            <p>A nossa espiritualidade amadurece quando caminhamos juntos em três ambientes (Eclesiastes 4.12, NVT):</p>
+            <table>
+              <thead><tr><th>Ambiente</th><th>Como viver o G.A.P.I.S. aqui</th></tr></thead>
+              <tbody>
+                <tr><td><strong>🏠 Casa</strong></td><td>Na sua devocional pessoal e à mesa com a família — ensinando os filhos desde cedo a agradecer, pedir perdão e orar pelos outros.</td></tr>
+                <tr><td><strong>👥 PG (Pequeno Grupo)</strong></td><td>Compartilhando pedidos reais e usando o G.A.P.I.S. para carregar os fardos uns dos outros em comunhão (Gálatas 6.2, NVT).</td></tr>
+                <tr><td><strong>⛪ Culto</strong></td><td>Chegando uns minutos antes no domingo para preparar o coração e participando ativamente dos momentos comunitários de oração.</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="acao-card">
+            <h3>4ª Ação: Praticar a “Oração pelo Amigo” (Envio)</h3>
+            <p>Na Vitral, a oração sempre nos empurra para fora, em direção à cidade. Nos nossos encontros e cultos, temos a prática da <strong>Oração pelo Amigo</strong> — um momento intencional para interceder por pessoas queridas que ainda não caminham com Jesus ou estão afastadas da fé.</p>
+            <p><strong>Seu desafio para esta semana:</strong></p>
+            <ol>
+              <li>Escolha <strong>1 pessoa</strong> da sua <strong>RCI</strong> (Rede de Relacionamentos Informais) — pode ser um amigo próximo, um vizinho de prédio ou rua, ou um colega de trabalho.</li>
+              <li>Todos os dias desta semana, use a letra <strong>I (Intercessão)</strong> do G.A.P.I.S. para orar pelo nome dela no meio da sua rotina.</li>
+              <li>Peça a Deus olhos atentos para perceber uma oportunidade simples de servir, ouvir ou tomar um café com essa pessoa nos próximos dias.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" id="faq">
+        <h2>Perguntas Frequentes</h2>
+        <table class="faq-table">
+          <tbody>
+            <tr>
+              <td>E se minha mente distrair no meio da oração?</td>
+              <td>É normal. Não brigue com seus pensamentos; apenas volte suavemente para a sua frase de bolso. Deus conhece o nosso cansaço.</td>
+            </tr>
+            <tr>
+              <td>Preciso fazer as 5 letras todos os dias na ordem?</td>
+              <td>Não. A ordem ajuda a equilibrar nossa conversa, mas nos dias difíceis você pode ficar apenas na Súplica ou no Perdão. O G.A.P.I.S. é um apoio, não uma regra pesada.</td>
+            </tr>
+            <tr>
+              <td>E se eu estiver passando por uma dor profunda e não conseguir agradecer?</td>
+              <td>Seja honesto com Deus. A Bíblia é cheia de salmos de lamento. Comece pela Súplica, entregue sua dor e peça que Ele sustente você.</td>
+            </tr>
+            <tr>
+              <td>Esqueci de orar por vários dias. E agora?</td>
+              <td>Recomece hoje, sem culpa. A mesa continua posta e a graça de Deus não depende da nossa constância perfeita.</td>
+            </tr>
+            <tr>
+              <td>Como a Oração pelo Amigo se conecta com o culto de domingo?</td>
+              <td>Quando oramos durante a semana pelo nosso amigo, vizinho ou colega de trabalho, chegamos no domingo com o coração pronto para interceder por ele na liturgia e, no tempo certo, convidá-lo para sentar à mesa conosco.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="content-section" id="orcacao">
+        <div class="orcacao-final">
+          <h3>Oração para Começar</h3>
+          <p>Senhor,</p>
+          <p>Obrigado porque não preciso de palavras bonitas para falar Contigo. Obrigado porque Tu falas primeiro através da Tua Palavra e me ouves até no meu silêncio, no meu suspiro e no meu cansaço.</p>
+          <p>Livra-me da culpa de achar que não sei orar direito. Dá-me liberdade para falar Contigo como quem conversa com um amigo.</p>
+          <p>Ensina-me a agradecer pelas coisas simples, a adorar quem Tu és, a pedir perdão com honestidade, a apresentar minhas dores com confiança e a interceder com amor pelo meu amigo, vizinho e colega de trabalho.</p>
+          <p>Que no meio da correria de Rio Preto, eu aprenda a caminhar Contigo — na quietude da casa, na mesa da comunidade e nas ruas da cidade.</p>
+          <p>Amém.</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="assinatura">
+        <div class="assinatura-final">
+          <p><strong>G.A.P.I.S. na Prática — Guia para o Discípulo</strong></p>
+          <p>💡 “Ore como se tudo dependesse de Deus. Aja como se tudo dependesse de você.”</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html"><span aria-hidden="true">🏠</span><span>Início</span></a>
+    <a href="../index.html#jornada"><span aria-hidden="true">🗺️</span><span>Jornada</span></a>
+    <a href="index.html" class="active" aria-current="page"><span aria-hidden="true">📎</span><span>Recursos</span></a>
+    <a href="../sobre/index.html"><span aria-hidden="true">👤</span><span>Sobre</span></a>
+    <button class="btn btn-ghost theme-toggle" id="theme-toggle-bottom" aria-label="Alternar tema claro/escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span></button>
+  </nav>
+
+  <footer>
+    <div class="container"><p class="footer-text">Academia de Ensino Vitral · IPIB São José do Rio Preto · 2026</p></div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('theme-toggle');
+      const toggleBtnBottom = document.getElementById('theme-toggle-bottom');
+      const html = document.documentElement;
+      function applyTheme(theme) { if (theme === 'dark') { html.setAttribute('data-theme', 'dark'); document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark'); toggleBtn?.setAttribute('aria-pressed', 'true'); toggleBtnBottom?.setAttribute('aria-pressed', 'true'); document.querySelectorAll('.theme-icon').forEach(icon => { icon.textContent = '☀️'; }); } else { html.removeAttribute('data-theme'); document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light'); toggleBtn?.setAttribute('aria-pressed', 'false'); toggleBtnBottom?.setAttribute('aria-pressed', 'false'); document.querySelectorAll('.theme-icon').forEach(icon => { icon.textContent = '🌙'; }); } }
+      function toggleTheme() { const isDark = html.getAttribute('data-theme') === 'dark'; const nextTheme = isDark ? 'light' : 'dark'; html.setAttribute('data-theme', nextTheme); localStorage.setItem('theme', nextTheme); applyTheme(nextTheme); }
+      const savedTheme = localStorage.getItem('theme'); if (savedTheme) { applyTheme(savedTheme); } else { html.removeAttribute('data-theme'); toggleBtn?.setAttribute('aria-pressed', 'false'); toggleBtnBottom?.setAttribute('aria-pressed', 'false'); }
+      toggleBtn?.addEventListener('click', toggleTheme); toggleBtnBottom?.addEventListener('click', toggleTheme);
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rede de Relacionamentos Informais (RCI) — Academia de Ensino Vitral</title>
+  <meta name="description" content="Guia de Rede de Relacionamentos Informais para discípulos da Comunidade Vitral">
+  <meta name="theme-color" content="#005F6B">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: var(--font-sans); font-size: 16px; line-height: 1.5; scroll-behavior: smooth; }
+    body { color: var(--charcoal-dark); background: var(--white); font-family: var(--font-sans); font-size: var(--size-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; } ul { list-style: none; } img { max-width: 100%; height: auto; display: block; }
+    .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { left: 0; top: 0; width: auto; height: auto; color: var(--white); background: var(--teal-primary); padding: 0.5rem 0.75rem; z-index: 1000; border-radius: var(--radius-btn); }
+    :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem; }
+    .container-narrow { max-width: 860px; margin: 0 auto; padding: 0 1rem; }
+    .section { padding: var(--section) 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 13px 26px; border-radius: var(--radius); font-weight: var(--fw-bold); font-family: inherit; font-size: 0.98rem; cursor: pointer; transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.15s ease, box-shadow 0.15s ease; border: 1px solid transparent; min-height: 48px; min-width: 48px; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--petroleo); color: var(--white); box-shadow: var(--shadow-md); will-change: transform, box-shadow; }
+    .btn-primary:hover { background: var(--petroleo-deep); box-shadow: var(--shadow-lg); }
+    .btn-secondary { background: transparent; border-color: var(--petroleo); color: var(--petroleo); }
+    .btn-secondary:hover { background: rgba(93, 64, 55, 0.08); }
+    .btn-ghost { background: transparent; color: var(--charcoal-dark); }
+    .btn-ghost:hover { color: var(--sage); }
+    .theme-toggle { padding: 0.5rem; min-width: 48px; min-height: 48px; display: grid; place-items: center; }
+    .theme-toggle .theme-icon { font-size: 1.2rem; line-height: 1; }
+    .btn[aria-disabled="true"], .btn.disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+    .btn[aria-disabled="true"]:active { transform: none; }
+    header { position: fixed; top: 0; width: 100%; background: var(--header-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-nova); z-index: 100; }
+    .header-container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: var(--fw-bold); font-size: 1.25rem; color: var(--teal-primary); }
+    .logo span { color: var(--charcoal-dark); font-weight: var(--fw-medium); }
+    .nav-desktop { display: none; gap: 1.75rem; align-items: center; }
+    .nav-desktop a { color: var(--charcoal-dark); font-weight: var(--fw-medium); font-size: 0.95rem; padding: 0.5rem 0; position: relative; }
+    .nav-desktop a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--teal-primary); transition: width var(--transition); }
+    .nav-desktop a:hover::after, .nav-desktop a.active::after { width: 100%; }
+    .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 48px; height: 48px; background: transparent; border: none; cursor: pointer; padding: 0; z-index: 110; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--teal-primary); border-radius: var(--radius-pill); transition: transform var(--transition), opacity var(--transition); }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--white); border-top: 1px solid var(--border-nova); display: flex; justify-content: space-around; padding: 0.5rem 0; z-index: 90; box-shadow: var(--shadow-sm); }
+    .bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; color: var(--text-secondary); font-size: 0.7rem; font-weight: var(--fw-semibold); padding: 0.5rem 0.25rem; flex: 1; min-height: 48px; }
+    .bottom-nav a.active, .bottom-nav a:hover { color: var(--teal-primary); }
+    @media (min-width: 768px) { .nav-desktop { display: flex; } .nav-toggle { display: none; } .bottom-nav { display: none; } .hero { padding-top: 96px; padding-bottom: 5rem; } }
+    @media (max-width: 767px) { .hero-actions .btn { width: 100%; max-width: 300px; } }
+    .rci-hero { position: relative; padding: 5rem 1rem 3rem; background: linear-gradient(180deg, var(--sage-claro) 55%, #ffffff 100%); overflow: hidden; }
+    .rci-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--grad-gemas); }
+    .rci-breadcrumb { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; font-size: var(--size-small); color: var(--text-secondary); }
+    .rci-breadcrumb a { color: var(--teal-primary); font-weight: var(--fw-medium); }
+    .rci-breadcrumb span { color: var(--muted-nova); }
+    .section-title-left { text-align: left; }
+    .rci-section-title { font-size: var(--size-h2); font-weight: var(--fw-bold); color: var(--teal-primary); margin-bottom: 0.5rem; }
+    .rci-hero h1 { font-size: var(--h1); font-weight: var(--fw-bold); line-height: 1.15; letter-spacing: -0.015em; color: var(--off-black); margin-bottom: 0.5rem; }
+    .rci-hero p { font-size: var(--body); color: var(--muted-nova); line-height: 1.6; margin: 0; max-width: 62ch; }
+    .rci-print-btn { margin-top: 1.25rem; font-size: 0.875rem; padding: 0.625rem 1.25rem; min-height: 48px; }
+    .rci-content { max-width: 860px; margin: 0 auto; padding: 0 1rem; }
+    .rci-content p { line-height: 1.7; margin: 0 0 1.25rem; }
+    .rci-content ul, .rci-content ol { line-height: 1.7; margin: 0 0 1.25rem; padding-left: 1.5rem; }
+    .rci-content ul { list-style: disc; } .rci-content ol { list-style: decimal; }
+    .rci-content li { margin-bottom: 0.5rem; } .rci-content li:last-child { margin-bottom: 0; }
+    .rci-content blockquote p { margin: 0 0 0.75rem; line-height: 1.7; } .rci-content blockquote p:last-child { margin-bottom: 0; }
+    .rci-content h2 { margin-top: 4rem; margin-bottom: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-nova); }
+    .rci-content h2:first-child { margin-top: 0; border-top: none; }
+    .rci-content h3 { margin-top: 2.5rem; margin-bottom: 1.5rem; }
+    .rci-content h4 { margin-top: 2rem; margin-bottom: 1rem; }
+    .rci-content blockquote { background: var(--sage-tint); border: 1px solid var(--border-nova); padding: 1.5rem 2rem; margin: 1.5rem 0; color: var(--charcoal-dark); border-radius: var(--radius); font-style: italic; }
+    .rci-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: var(--size-small); }
+    .rci-content table thead { background: var(--teal-primary); color: var(--white); }
+    .rci-content table th { padding: 0.75rem 1rem; border: 1px solid rgba(255,255,255,0.3); font-weight: var(--fw-semibold); text-align: left; }
+    .rci-content table tbody tr { border-bottom: 1px solid var(--border-nova); }
+    .rci-content table tbody tr:nth-of-type(odd) { background: var(--sage-tint); }
+    .rci-content table tbody tr:hover { background: rgba(93, 64, 55, 0.04); }
+    .rci-content table td { padding: 0.75rem 1rem; border: 1px solid var(--border-nova); color: var(--charcoal-dark); text-align: left; }
+    .rci-content .mobile-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.5rem 0; } .rci-content .mobile-scroll table { margin: 0; }
+    @media (max-width: 767px) { .rci-content .mobile-scroll table { min-width: 520px; } }
+    .rci-card { background: var(--white); border-radius: var(--radius); padding: 1.5rem 1.75rem; box-shadow: var(--shadow-md); }
+    .rci-content .rci-card > :first-child { margin-top: 0; } .rci-content .rci-card > :last-child { margin-bottom: 0; }
+    .rci-highlight { background: var(--sage-tint); border: 1px solid var(--border-nova); box-shadow: none; }
+    .rci-content .rci-stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+    .rci-content .rci-stepper > li { margin: 0; padding: 0.75rem 0.875rem; text-align: center; background: var(--sage-tint); border: 1px solid rgba(93, 64, 55, 0.18); border-radius: var(--radius-btn); }
+    .rci-stepper__label { display: block; font-size: 0.6875rem; font-weight: var(--fw-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-primary); }
+    .rci-stepper__name { display: block; margin-top: 0.25rem; font-weight: var(--fw-bold); color: var(--charcoal-dark); }
+    .rci-step { margin-bottom: 1.25rem; } .rci-step:last-child { margin-bottom: 0; }
+    .rci-step__head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .rci-step__num { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: var(--radius-btn); background: var(--teal-primary); color: var(--white); font-size: var(--size-small); font-weight: var(--fw-bold); }
+    .rci-content .rci-step h3 { margin: 0; font-size: var(--size-h4); line-height: 1.2; color: var(--charcoal-dark); }
+    .rci-content .rci-dot-list { list-style: none; padding-left: 0; margin: 0 0 1.25rem; }
+    .rci-content .rci-dot-list > li { position: relative; padding-left: 1.125rem; margin-bottom: 0.5rem; }
+    .rci-content .rci-dot-list > li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--teal-primary); }
+    .rci-content .rci-dot-list > li:last-child { margin-bottom: 0; }
+    .rci-content .rci-chip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+    .rci-content .rci-chip-grid > li { display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.625rem 0.75rem; background: var(--sage-tint); border: 1px solid var(--border-nova); border-radius: var(--radius-btn); font-size: var(--size-small); font-weight: var(--fw-medium); color: var(--charcoal-dark); }
+    .rci-content .rci-invite-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+    .rci-content .rci-invite-grid > li { margin: 0; padding: 1rem; background: var(--sage-tint); border: 1px solid rgba(93, 64, 55, 0.15); border-radius: var(--radius-btn); }
+    .rci-content .rci-invite__title { margin: 0 0 0.25rem; font-size: var(--size-small); font-weight: var(--fw-semibold); color: var(--charcoal-dark); }
+    .rci-content .rci-invite__quote { margin: 0; font-size: var(--size-small); font-style: italic; color: var(--text-secondary); }
+    .rci-content .rci-week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .rci-content .rci-week h4 { margin: 0 0 0.75rem; font-size: var(--size-h3); color: var(--charcoal-dark); }
+    .rci-kicker { display: inline-block; margin-bottom: 0.5rem; padding: 0.25rem 0.6rem; border-radius: var(--radius-pill); background: var(--sage-tint); color: var(--teal-primary); font-size: 0.6875rem; font-weight: var(--fw-bold); letter-spacing: 0.08em; text-transform: uppercase; }
+    .rci-content .rci-panel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .rci-panel { padding: 1.5rem; background: var(--sage-tint); border: 1px solid var(--border-nova); border-radius: var(--radius-card); }
+    .rci-content .rci-panel > :last-child { margin-bottom: 0; }
+    .rci-content .rci-panel h3 { margin: 0 0 0.75rem; font-size: var(--size-h3); color: var(--charcoal-dark); }
+    .rci-content .rci-panel ol { margin: 0; padding-left: 1.25rem; }
+    .rci-prayer { background: var(--sage-tint); border-color: rgba(93, 64, 55, 0.18); box-shadow: none; }
+    .rci-content .rci-prayer h3 { margin: 0 0 0.25rem; font-size: var(--size-h3); color: var(--teal-primary-dark); }
+    .rci-content .rci-prayer__intro { margin-bottom: 1rem; font-size: var(--size-small); color: var(--text-secondary); }
+    .rci-content blockquote.rci-prayer__body { margin: 0; padding: 1.25rem 1.5rem; background: var(--white); border: 1px solid var(--border-nova); border-left: 1px solid var(--border-nova); border-radius: var(--radius-btn); font-style: italic; }
+    .rci-content blockquote.rci-prayer__body strong { font-style: normal; color: var(--charcoal-dark); }
+    .rci-content .rci-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .rci-content .rci-columns h3 { margin: 0 0 0.75rem; font-size: var(--size-h3); color: var(--teal-primary); }
+    .rci-final { position: relative; margin-top: 2rem; padding: 2.25rem 1.75rem 1.75rem; background: var(--grad-banner); border-radius: var(--radius); color: var(--white); overflow: hidden; }
+    .rci-final { border-top: 6px solid; border-image-source: var(--grad-gemas); border-image-slice: 1; }
+    .rci-content .rci-final p { margin: 0 0 0.5rem; } .rci-content .rci-final p:last-child { margin-bottom: 0; }
+    .rci-content .rci-final__title { font-weight: var(--fw-bold); color: var(--white); }
+    .rci-content .rci-final__flow { font-weight: var(--fw-semibold); color: var(--sage-lighter); }
+    .rci-content .rci-final__quote { font-size: var(--small); font-style: italic; color: var(--sage-lighter); }
+    .rci-content .rci-final__closing { font-size: var(--size-h3); font-weight: var(--fw-bold); color: var(--teal-primary); }
+    .rci-signature { margin-top: 2rem; text-align: center; font-size: var(--size-small); color: var(--text-secondary); }
+    .rci-content .rci-signature p { margin: 0 0 0.25rem; } .rci-content .rci-signature p:last-child { margin-bottom: 0; }
+    .rci-signature strong { color: var(--charcoal-dark); }
+    .rci-top-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 0.5rem; color: var(--teal-primary); font-weight: var(--fw-semibold); }
+    .rci-top-link:hover { color: var(--teal-primary-dark); }
+    @media (min-width: 768px) { .rci-content .rci-chip-grid > li:last-child { grid-column: span 2; } }
+    @media (max-width: 767px) { .rci-hero { padding: 4.5rem 1rem 2rem; } .rci-content .rci-stepper { grid-template-columns: repeat(2, 1fr); } .rci-content .rci-chip-grid { grid-template-columns: 1fr; } .rci-content .rci-invite-grid, .rci-content .rci-week-grid, .rci-content .rci-panel-grid, .rci-content .rci-columns { grid-template-columns: 1fr; } .rci-card, .rci-panel, .rci-final { padding: 1.25rem; } }
+    @media print { header, .rci-breadcrumb, .bottom-nav, .skip-link, footer, .rci-print-btn, .rci-top-link { display: none !important; } .section { padding: 0 !important; } .rci-hero { padding: 0 0 1.25rem !important; background: none !important; border-bottom: 1px solid var(--border-nova); } .rci-hero::after { display: none !important; } .rci-content h2 { border-top: none; margin-top: 2rem; page-break-after: avoid; } .rci-content h2, .rci-content h3, .rci-content h4 { page-break-after: avoid; } .rci-content blockquote, .rci-content table { page-break-inside: avoid; } .rci-content { max-width: 100% !important; margin: 0 !important; padding: 0 !important; } .rci-content blockquote { border-left-color: var(--teal-primary) !important; background: var(--white) !important; } .rci-card, .rci-panel, .rci-final { box-shadow: none !important; background: var(--white) !important; border: 1px solid var(--border-nova) !important; break-inside: avoid; } .rci-final::before { display: none !important; } .rci-final, .rci-content .rci-final__title, .rci-content .rci-final__flow, .rci-content .rci-final__quote { color: var(--off-black) !important; } .rci-panel { border-left-width: 4px !important; } table thead { display: table-header-group; } table tfoot { display: table-footer-group; } }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+  <header>
+    <div class="container header-container">
+      <a class="logo" href="index.html"><span>Vitral</span>Academia</a>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="../index.html#jornada">Jornada</a>
+        <a href="index.html" class="active" aria-current="page">Recursos</a>
+        <a href="../sobre/index.html">Sobre</a>
+        <button class="btn btn-ghost theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span></button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="rci-hero" aria-label="Cabecalho do artigo RCI">
+    <div class="container-narrow">
+      <nav class="rci-breadcrumb" aria-label="Rede de Relacionamentos Informais">
+        <a href="index.html">Início</a>
+        <span> > </span>
+        <a href="rci.html">Recursos</a>
+        <span> > </span>
+        <span>RCI</span>
+      </nav>
+      <h1>Rede de Relacionamentos Informais (RCI)</h1>
+      <p>Guia para você, discípulo, viver a Rede de Relacionamentos Informais na sua caminhada.</p>
+      <button type="button" class="btn btn-secondary rci-print-btn" onclick="window.print()"><span aria-hidden="true">🖨️</span> Imprimir / Salvar PDF</button>
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="section" id="rci">
+      <div class="container-narrow">
+        <div class="section-title section-title-left"><h2 class="rci-section-title">RCI na Prática</h2></div>
+        <div class="rci-content">
+          <p>Este guia é um recurso prático para você aplicar o conceito de <strong>RCI — Rede de Relacionamentos Informais</strong> no seu dia a dia. Ele não substitui o Mapa da Trilha, mas o complementa, ajudando você a viver a missão de forma natural e sustentável.</p>
+          <blockquote><p><strong>Lembre-se:</strong> Seu papel é de anfitrião e companheiro de caminhada. Você está aqui para modelar um jeito de viver a fé que se espalha através de relacionamentos genuínos.</p></blockquote>
+          <h2 id="1-o-que-e-rci">1. O que é RCI? (Em uma frase)</h2>
+          <div class="rci-card rci-highlight"><p><strong>RCI é a missão vivida no cotidiano através das pessoas que Deus já colocou na sua vida.</strong> É um olhar intencional para família, vizinhos, colegas de trabalho e prestadores de serviço, reconhecendo que eles não estão aí por acaso.</p></div>
+          <h2 id="2-por-que-a-rci-importa">2. Por que a RCI Importa para Você?</h2>
+          <p>Viver a RCI não é adicionar uma tarefa na sua lista. É aprender a enxergar que a fé se vive onde você já está. Quando você vive isso, descobre que:</p>
+          <ul class="rci-dot-list">
+            <li>A missão não é um programa, é um estilo de vida.</li>
+            <li>O amor prático é o maior argumento da fé.</li>
+            <li>A oração (G.A.P.I.S.) e o autocuidado (C.A.F.É.) são combustíveis para essa jornada.</li>
+          </ul>
+          <h2 id="3-o-fluxo-da-rci-listar--orar--escolher-3--convidar">3. O Fluxo da RCI: Listar → Orar → Escolher 3 → Convidar</h2>
+          <p>Este é o coração prático que você pode viver.</p>
+          <ol class="rci-stepper" aria-label="Fluxo da RCI em quatro passos">
+            <li><span class="rci-stepper__label">Passo 1</span><span class="rci-stepper__name">Listar</span></li>
+            <li><span class="rci-stepper__label">Passo 2</span><span class="rci-stepper__name">Orar</span></li>
+            <li><span class="rci-stepper__label">Passo 3</span><span class="rci-stepper__name">Escolher 3</span></li>
+            <li><span class="rci-stepper__label">Passo 4</span><span class="rci-stepper__name">Convidar</span></li>
+          </ol>
+          <div class="rci-card rci-step">
+            <div class="rci-step__head"><span class="rci-step__num">1</span><h3 id="31-listar">Listar</h3></div>
+            <p><strong>O que fazer:</strong> Faça uma lista simples, em um caderno ou bloco de notas, com nomes de pessoas em 5 áreas da sua vida.</p>
+            <ul class="rci-chip-grid" aria-label="Cinco áreas da vida">
+              <li>👪 Família</li> <li>🏘️ Vizinhança</li> <li>💼 Trabalho</li> <li>📚 Estudo</li> <li>🛠️ Prestadores de serviço</li>
+            </ul>
+          </div>
+          <div class="rci-card rci-step">
+            <div class="rci-step__head"><span class="rci-step__num">2</span><h3 id="32-orar">Orar</h3></div>
+            <p><strong>O que fazer:</strong> Esta é a etapa mais importante e transformadora. Ore regularmente por essas pessoas, usando a estrutura do G.A.P.I.S. que você aprendeu na Trilha.</p>
+            <div class="mobile-scroll">
+              <table>
+                <thead><tr><th>Letra</th><th>Significado</th><th>Exemplo de Oração</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>G</strong></td><td>Gratidão</td><td>"Obrigado, Senhor, por colocar o <strong>[Nome]</strong> na minha vida."</td></tr>
+                  <tr><td><strong>A</strong></td><td>Adoração</td><td>"Tu amas <strong>[Nome]</strong> mais do que eu posso imaginar."</td></tr>
+                  <tr><td><strong>P</strong></td><td>Perdão</td><td>"Perdoa onde tenho amado pouco, onde tenho sido indiferente."</td></tr>
+                  <tr><td><strong>I</strong></td><td>Intercessão</td><td>"Age na vida de <strong>[Nome]</strong> hoje. Abençoa sua saúde, família, trabalho."</td></tr>
+                  <tr><td><strong>S</strong></td><td>Súplica</td><td>"Dá-me oportunidades de demonstrar Teu amor na prática."</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="rci-card rci-step">
+            <div class="rci-step__head"><span class="rci-step__num">3</span><h3 id="33-escolher-3">Escolher 3</h3></div>
+            <p><strong>O que fazer:</strong> Depois de um tempo de oração (sugiro uma semana), olhe para sua lista e escolha 3 nomes para serem alvos de oração intensa no próximo período.</p>
+            <p><strong>Critérios para escolher:</strong></p>
+            <ul class="rci-dot-list">
+              <li>Quem está mais próximo?</li> <li>Quem parece mais aberto?</li> <li>Por quem Deus tem colocado um peso no seu coração?</li>
+            </ul>
+          </div>
+          <div class="rci-card rci-step">
+            <div class="rci-step__head"><span class="rci-step__num">4</span><h3 id="34-convidar">Convidar</h3></div>
+            <p><strong>O que fazer:</strong> Com o coração aquecido pela oração, o convite se torna um passo natural, não uma pressão. A ideia é construir pontes, não discursos.</p>
+            <ul class="rci-invite-grid">
+              <li><p class="rci-invite__title">☕ Para um café</p><p class="rci-invite__quote">"Vamos tomar um café essa semana?"</p></li>
+              <li><p class="rci-invite__title">🏠 Para sua casa</p><p class="rci-invite__quote">"Vem jantar lá em casa um dia desses."</p></li>
+              <li><p class="rci-invite__title">👥 Para o PG</p><p class="rci-invite__quote">"Participo de um grupo pequeno super legal. Quer ir comigo um dia para conhecer?"</p></li>
+              <li><p class="rci-invite__title">⛪ Para um evento</p><p class="rci-invite__quote">"Na minha igreja vai ter um café especial. Vamos juntos?"</p></li>
+            </ul>
+          </div>
+          <h2 id="4-como-viver-a-rci-no-dia-a-dia">4. Como Viver a RCI no seu Dia a Dia</h2>
+          <ul class="rci-dot-list">
+            <li><strong>Modele:</strong> Compartilhe seus próprios "3 alvos" e ore por eles durante seus momentos devocionais. Permita que outros vejam que você vive isso.</li>
+            <li><strong>Pergunte:</strong> Durante seus momentos de reflexão, pergunte-se: "Como estão as pessoas da minha lista? Tenho orado por elas?"</li>
+            <li><strong>Integre:</strong> Conecte a RCI ao seu C.A.F.É. Lembre-se de que cuidar da própria alma (C.A.F.É.) é o que te capacita a cuidar dos outros (RCI). Xícara vazia não serve café para ninguém.</li>
+            <li><strong>Celebre:</strong> Quando um convite for aceito ou um passo for dado, celebre! Isso alimenta sua jornada.</li>
+          </ul>
+          <h2 id="5-rci-e-a-jornada">5. Como a RCI se Conecta com sua Jornada</h2>
+          <p>A RCI não é um "tema extra". Ela pode ser vivida naturalmente ao longo dos passos da sua caminhada. Aqui estão sugestões de como conectar cada momento com a RCI:</p>
+          <div class="mobile-scroll">
+            <table>
+              <thead><tr><th>Momento da Jornada</th><th>Conexão com RCI</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Acolhimento e Identidade da Casa</strong></td><td>A RCI é parte do DNA missionário da Vitral. "A gente não vive a fé só aqui dentro. Acreditamos que Deus nos envia para onde já estamos."</td></tr>
+                <tr><td><strong>Quem Somos Diante de Deus</strong></td><td>"Você é amado. E é desse lugar de segurança que você pode olhar para os outros com amor."</td></tr>
+                <tr><td><strong>A Segurança da Fé</strong></td><td>A RCI não é sobre "converter" — é sobre amar. "Você não precisa salvar ninguém. Quem salva é Deus. Você só precisa ser ponte."</td></tr>
+                <tr><td><strong>O Ritmo da Vida com Deus</strong></td><td>A RCI nasce do ritmo saudável. "Seu C.A.F.É. não é só para você — é o que te capacita a cuidar dos outros." Use o G.A.P.I.S. como ferramenta de oração pelos alvos.</td></tr>
+                <tr><td><strong>Seu Lugar na Comunidade</strong></td><td>Seus dons não são para você — são para a comunidade. E a comunidade começa onde você já está.</td></tr>
+                <tr><td><strong>Os Sinais da Caminhada</strong></td><td>Batismo e Ceia nos enviam. "A Ceia nos lembra que a mesa é para todos. E a RCI é estender essa mesa para onde as pessoas estão."</td></tr>
+                <tr><td><strong>Fazer Parte da Família</strong></td><td>A RCI é uma expressão de pertencimento. "Quando você pertence, você convida outros a também pertencerem."</td></tr>
+                <tr><td><strong>Celebração e Envio</strong></td><td>"Você foi acolhido, formado, enraizado. Agora, você é enviado — para onde já está."</td></tr>
+                <tr><td><strong>Preparação para a Membresia</strong></td><td>A RCI não termina na membresia. "Ser membro é assumir o compromisso de cuidar da mesa para outros."</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="6-a-rci-no-seu-dia-a-dia">6. A RCI no seu Dia a Dia</h2>
+          <h3>Como começar sua própria RCI</h3>
+          <p>Se você ainda não começou, aqui está um roteiro prático para os próximos 30 dias:</p>
+          <div class="rci-week-grid">
+            <div class="rci-card rci-week"><h4>Listar</h4>
+              <ul class="rci-dot-list"><li>Reserve 15 minutos. Pegue papel e caneta.</li> <li>Liste nomes nas 5 redes. Não julgue. Só liste.</li> <li>Ao final, ore: "Senhor, mostra-me por quem devo orar com mais intensidade."</li></ul>
+            </div>
+            <div class="rci-card rci-week"><h4>Orar</h4>
+              <ul class="rci-dot-list"><li>Todos os dias, escolha 3 nomes da sua lista para orar.</li> <li>Use o G.A.P.I.S. como guia: Gratidão, Adoração, Perdão, Intercessão, Súplica.</li> <li>Anote o que você sente enquanto ora. O que muda no seu coração?</li></ul>
+            </div>
+            <div class="rci-card rci-week"><h4>Escolher 3</h4>
+              <ul class="rci-dot-list"><li>Olhe para sua lista. Quem Deus colocou no seu coração?</li> <li>Escolha 3 pessoas para serem seus alvos intensos.</li> <li>Compartilhe com seu PG. Peça para orarem juntos.</li></ul>
+            </div>
+            <div class="rci-card rci-week"><h4>Convidar</h4>
+              <ul class="rci-dot-list"><li>Com oração e sensibilidade, faça o primeiro convite.</li> <li>Pode ser um café, um jantar, um convite para o PG.</li> <li>Não force. Não pressione. Apenas convide.</li> <li>Celebre qualquer passo, por menor que seja.</li></ul>
+            </div>
+          </div>
+          <h2 id="7-como-acompanhar-sua-rci">7. Como Acompanhar sua RCI</h2>
+          <p>Assim como você acompanha seus passos na Jornada, você pode acompanhar sua RCI. Aqui está um roteiro de perguntas para seus momentos de reflexão:</p>
+          <div class="rci-card rci-questions">
+            <h3>Perguntas para você se fazer:</h3>
+            <ol>
+              <li>"Como está minha lista? Tenho lembrado de orar pelas pessoas?"</li> <li>"Algum nome novo apareceu? Alguém que eu não tinha percebido antes?"</li> <li>"Tenho sentido o coração mais sensível para as pessoas ao redor?"</li> <li>"Já tive alguma oportunidade de conversar ou convidar alguém?"</li> <li>"O que tem sido mais fácil? O que tem sido mais difícil?"</li>
+            </ol>
+          </div>
+          <h2 id="8-quando-a-rci-fica-dificil">8. Quando a RCI Fica Difícil</h2>
+          <p>A RCI não é uma fórmula mágica. Vão haver desafios. Aqui estão alguns e como lidar com eles:</p>
+          <div class="mobile-scroll">
+            <table>
+              <thead><tr><th>Desafio</th><th>Como Lidar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Medo de rejeição</strong></td><td>Lembre-se: a rejeição não é sobre você. A pessoa pode estar rejeitando Deus, um momento, uma ideia. Não personalize.</td></tr>
+                <tr><td><strong>Falta de tempo</strong></td><td>RCI não é "mais uma tarefa". É um olhar. Comece com 5 minutos de oração por dia.</td></tr>
+                <tr><td><strong>Desânimo</strong></td><td>Compartilhe com seu PG. Lembre-se: a colheita é de Deus.</td></tr>
+                <tr><td><strong>Não saber o que falar</strong></td><td>Você não precisa falar nada. Comece com presença. Escute. Pergunte: "Como você está?"</td></tr>
+                <tr><td><strong>A pessoa recusou o convite</strong></td><td>Respeite. Continue orando. O convite pode ser plantio, e outro vai regar.</td></tr>
+                <tr><td><strong>Comparação com outros</strong></td><td>Não compare. Cada pessoa tem seu tempo. Cada alvo tem seu tempo.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <blockquote><p><strong>Lembrete importante:</strong> "Você não precisa converter ninguém. Precisa só amar. Quem converte é Deus."</p></blockquote>
+          <h2 id="9-celebrando-seus-passos">9. Celebrando seus Passos na RCI</h2>
+          <p>A celebração é parte importante da sua caminhada. Quando você der um passo, celebre!</p>
+          <div class="mobile-scroll">
+            <table>
+              <thead><tr><th>Seu Passo na RCI</th><th>Como Celebrar</th></tr></thead>
+              <tbody>
+                <tr><td>Fez a lista</td><td>"Que legal! Você deu o primeiro passo. Como você se sentiu fazendo isso?"</td></tr>
+                <tr><td>Tem orado regularmente</td><td>"Que bom que você tem orado! Como Deus tem falado com você enquanto ora?"</td></tr>
+                <tr><td>Escolheu os 3 alvos</td><td>"Ótima escolha! Vou orar por essas pessoas junto com você."</td></tr>
+                <tr><td>Fez o primeiro convite</td><td>"Uau! Isso é corajoso. Como foi? O que você sentiu?"</td></tr>
+                <tr><td>Alguém veio ao PG</td><td>"Que presente! Vamos receber bem essa pessoa."</td></tr>
+                <tr><td>Alguém está na Jornada</td><td>"Que alegria! Você foi a ponte que Deus usou."</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="10-rci-e-o-cuidado-com-quem-cura">10. RCI e o Cuidado com Quem Cuida</h2>
+          <p>Cuidar de si é condição para cuidar do outro. Verifique seu C.A.F.É. regularmente:</p>
+          <div class="mobile-scroll">
+            <table>
+              <thead><tr><th>Área</th><th>Pergunta para se fazer</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Coração</strong></td><td>Como estou emocionalmente? A RCI tem gerado amor ou ansiedade?</td></tr>
+                <tr><td><strong>Alma</strong></td><td>Como está minha vida com Deus? Tenho buscado a Ele ou estou dependendo da minha própria força?</td></tr>
+                <tr><td><strong>Força</strong></td><td>Meu corpo tem descansado? A RCI virou uma corrida ou continua sendo um ritmo?</td></tr>
+                <tr><td><strong>Entendimento</strong></td><td>Minha mente tem sido alimentada por verdades como "Deus é quem dá o crescimento"?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rci-panel-grid">
+            <div class="rci-panel rci-panel--alert">
+              <h3><span aria-hidden="true">⚠️</span> Sinais de alerta:</h3>
+              <ul class="rci-dot-list">
+                <li>Você se sente culpado por não ter "resultados" na RCI.</li> <li>Você se compara com outros que parecem ter mais "frutos".</li> <li>Você evita as pessoas da sua lista porque se sente pressionado.</li> <li>Você sente que a RCI é uma obrigação, não um desejo.</li>
+              </ul>
+            </div>
+            <div class="rci-panel">
+              <h3><span aria-hidden="true">🌿</span> Se perceber esses sinais:</h3>
+              <ol>
+                <li>Pare.</li> <li>Respire.</li> <li>Volte ao primeiro passo: ore.</li> <li>Compartilhe com seu líder ou PG.</li> <li>Lembre-se: <strong>Deus é quem faz crescer.</strong></li>
+              </ol>
+            </div>
+          </div>
+          <h2 id="11-rci-no-pg-um-lugar-de-apoio-e-missao">11. RCI no PG: Um Lugar de Apoio e Missão</h2>
+          <p>A RCI não é uma tarefa individual — é uma missão que você vive em comunidade. Aqui está como seu PG pode apoiar:</p>
+          <h3>O que fazer no PG:</h3>
+          <ul class="rci-dot-list">
+            <li><strong>Compartilhar alvos:</strong> No momento de oração, cite seus 3 alvos. Orem juntos.</li> <li><strong>Acompanhar:</strong> Pergunte aos outros: "Como está sua oração pelo <strong>[Nome]</strong>?"</li> <li><strong>Celebrar:</strong> Quando alguém vier, celebrem! Quando alguém der um passo, celebrem!</li> <li><strong>Aprender:</strong> Compartilhem o que funciona, o que não funciona, as dificuldades, as alegrias.</li> <li><strong>Orar juntos:</strong> Reservem um tempo no PG para orar especificamente pelos alvos do grupo.</li>
+          </ul>
+          <div class="rci-card rci-prayer">
+            <h3><span aria-hidden="true">🙏</span> Roteiro de Oração no PG para Alvos da RCI</h3>
+            <p class="rci-prayer__intro">Sugestão para um momento de oração no PG:</p>
+            <blockquote class="rci-prayer__body">
+              <p>"Vamos orar juntos pelos alvos da nossa RCI.</p>
+              <p><strong>Primeiro, vamos agradecer (Gratidão):</strong> 'Senhor, obrigado por cada pessoa que colocaste em nossas vidas.'</p>
+              <p><strong>Depois, vamos adorar (Adoração):</strong> 'Tu és o Deus que ama cada uma dessas pessoas mais do que nós podemos imaginar.'</p>
+              <p><strong>Vamos pedir perdão (Perdão):</strong> 'Perdoa onde temos sido omissos, onde temos amado pouco.'</p>
+              <p><strong>Agora, vamos interceder (Intercessão):</strong> 'Senhor, age na vida de <strong>[Nome1]</strong>, <strong>[Nome2]</strong>, <strong>[Nome3]</strong>...'</p>
+              <p><strong>E vamos suplicar (Súplica):</strong> 'Dá-nos oportunidades, coragem e amor para sermos pontes.'</p>
+              <p><strong>Amém.</strong>"</p>
+            </blockquote>
+          </div>
+          <h2 id="12-o-que-fazer-quando-alguma-vem">12. O Que Fazer Quando Alguém Vem</h2>
+          <p>Você convidou alguém para o PG ou para um evento. Como agir?</p>
+          <div class="rci-columns">
+            <div class="rci-card rci-column">
+              <h3>Antes da pessoa chegar:</h3>
+              <ul class="rci-dot-list">
+                <li><strong>Ore</strong> pela pessoa que vai vir.</li> <li><strong>Avise</strong> o líder do PG ou a equipe de acolhimento.</li> <li><strong>Prepare</strong> o ambiente: café, cadeira extra, sorriso.</li>
+              </ul>
+            </div>
+            <div class="rci-card rci-column">
+              <h3>Quando a pessoa chegar:</h3>
+              <ul class="rci-dot-list">
+                <li><strong>Receba</strong> com um sorriso genuíno.</li> <li><strong>Apresente</strong> a pessoa a alguns membros (não a todos de uma vez, isso pode ser avassalador).</li> <li><strong>Não sobrecarregue</strong> a pessoa com informações.</li> <li><strong>Deixe-a à vontade.</strong> Ela não precisa "participar" de tudo — pode só observar.</li>
+              </ul>
+            </div>
+            <div class="rci-card rci-column">
+              <h3>Depois da pessoa ir:</h3>
+              <ul class="rci-dot-list">
+                <li><strong>Pergunte</strong> a si mesmo: "Como senti que foi?"</li> <li><strong>Celebre</strong> o passo dado, mesmo que seja pequeno.</li> <li><strong>Continue orando</strong> pela pessoa que veio.</li>
+              </ul>
+            </div>
+          </div>
+          <h2 id="13-rci-como-parte-da-sua-jornada">13. A RCI Como Parte da Sua Jornada</h2>
+          <p>A RCI não é um "extra". Ela é parte natural da Jornada do Discípulo.</p>
+          <div class="mobile-scroll">
+            <table>
+              <thead><tr><th>Estação da Jornada</th><th>Conexão com RCI</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Estação 1 — Novos</strong></td><td>Você descobre que é amado e que tem lugar na comunidade. Começa a olhar para os outros com os mesmos olhos.</td></tr>
+                <tr><td><strong>Estação 2 — Praticando</strong></td><td>Você aprende práticas espirituais e descobre seu ritmo. A RCI se torna parte desse ritmo.</td></tr>
+                <tr><td><strong>Estação 3 — Fundamentos</strong></td><td>Você aprofunda sua compreensão da fé e começa a ensinar outros. A RCI se multiplica.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <blockquote><p><em>"Esteja com Jesus, Torne-se como Ele, Faça como Ele feito."</em></p></blockquote>
+          <p>A RCI é "Fazer como Ele feito" — Jesus caminhava com as pessoas, ouvia, curava, convidando. A RCI é viver a missão do jeito dele.</p>
+          <h2 id="14-para-finalizar-um-convite-a-voc%C3%AA">14. Para Finalizar: Um Convite a Você</h2>
+          <p>Você não foi chamado para ser perfeito. Foi chamado para ser presente.</p>
+          <p>A RCI não é sobre resultados — é sobre fidelidade. Não é sobre "quantas pessoas você trouxe" — é sobre "quantas pessoas você amou".</p>
+          <p>E o mais bonito é que você não faz isso sozinho. A comunidade caminha com você. O Restaurador está com você. E o Espírito já está agindo antes de você chegar.</p>
+          <p><strong>Então, aqui está o convite:</strong></p>
+          <ul class="rci-dot-list">
+            <li><strong>Faça sua própria RCI.</strong> Liste, ore, escolha 3, convide.</li> <li><strong>Caminhe junto.</strong> Ensine com o exemplo, não com palavras.</li> <li><strong>Confie em Deus.</strong> Ele é quem dá o crescimento.</li> <li><strong>Cuide de si.</strong> Seu C.A.F.É. é o que te sustenta para cuidar dos outros.</li>
+          </ul>
+          <p>A mesa está posta. O café está fresco. Tem lugar para mais um.</p>
+          <p class="rci-final__closing">E você é a ponte.</p>
+          <div class="rci-final">
+            <p class="rci-final__title">🌍 RCI na Prática — Guia para o Discípulo</p>
+            <p class="rci-final__flow">👥 Listar → Orar → Escolher 3 → Convidar</p>
+            <p class="rci-final__quote">💡 "Ore como se tudo dependesse de Deus. Aja como se tudo dependesse de você."</p>
+            <p class="rci-final__quote">💧 Você não precisa converter — precisa amar.</p>
+          </div>
+          <div class="rci-signature">
+            <p><strong>A Jornada do Discípulo</strong></p>
+            <p>Comunidade Vitral · IPIB São José do Rio Preto</p>
+            <p>SER <strong>+</strong> FAZER <strong>+</strong> SABER</p>
+            <a class="rci-top-link" href="#main">↑ Voltar ao topo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><p class="footer-text">Academia de Ensino Vitral · IPIB São José do Rio Preto · 2026</p></div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="index.html"><span aria-hidden="true">🏠</span><span>Início</span></a>
+    <a href="../index.html#jornada"><span aria-hidden="true">🗺️</span><span>Jornada</span></a>
+    <a href="index.html" class="active" aria-current="page"><span aria-hidden="true">📎</span><span>Recursos</span></a>
+    <a href="../sobre/index.html"><span aria-hidden="true">👤</span><span>Sobre</span></a>
+    <button class="btn btn-ghost theme-toggle" id="theme-toggle-bottom" aria-label="Alternar tema claro/escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">🌙</span></button>
+  </nav>
+
+  <script>
+    const navLinks = document.querySelectorAll('.bottom-nav a');
+    navLinks.forEach(link => { link.addEventListener('click', function () { navLinks.forEach(l => l.classList.remove('active')); this.classList.add('active'); }); });
+    const navToggle = document.querySelector('.nav-toggle');
+    if (navToggle) { navToggle.addEventListener('click', () => { const expanded = navToggle.getAttribute('aria-expanded') === 'true'; navToggle.setAttribute('aria-expanded', String(!expanded)); }); }
+    (function () { const toggleBtn = document.getElementById('theme-toggle'); const toggleBtnBottom = document.getElementById('theme-toggle-bottom'); const html = document.documentElement; function applyTheme(theme) { if (theme === 'dark') { html.setAttribute('data-theme', 'dark'); document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark'); toggleBtn?.setAttribute('aria-pressed', 'true'); toggleBtnBottom?.setAttribute('aria-pressed', 'true'); document.querySelectorAll('.theme-icon').forEach(icon => { icon.textContent = '☀️'; }); } else { html.removeAttribute('data-theme'); document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light'); toggleBtn?.setAttribute('aria-pressed', 'false'); toggleBtnBottom?.setAttribute('aria-pressed', 'false'); document.querySelectorAll('.theme-icon').forEach(icon => { icon.textContent = '🌙'; }); } } function toggleTheme() { const isDark = html.getAttribute('data-theme') === 'dark'; const nextTheme = isDark ? 'light' : 'dark'; html.setAttribute('data-theme', nextTheme); localStorage.setItem('theme', nextTheme); applyTheme(nextTheme); } const savedTheme = localStorage.getItem('theme'); if (savedTheme) { applyTheme(savedTheme); } else { html.removeAttribute('data-theme'); toggleBtn?.setAttribute('aria-pressed', 'false'); toggleBtnBottom?.setAttribute('aria-pressed', 'false'); } toggleBtn?.addEventListener('click', toggleTheme); toggleBtnBottom?.addEventListener('click', toggleTheme); })();
+  </script>
+
+</body>
+</html>

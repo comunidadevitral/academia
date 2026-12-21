@@ -49,7 +49,7 @@ Padrão híbrido leve (**Leitura de Resumo na Web + Download Direto em `/downloa
 6. **Navegação entre Estações:**
    * *Anterior:* `← 4 · Serviço` (`/estacoes/4-servico`)
    * *Recomeçar a mesa com alguém novo:* `↻ 1 · Acolhida` (`/estacoes/1-acolhida`)
-7. **Rodapé Institucional:** Assinatura *"A mesa está posta. O vitral tem espaço para você. A luz continua passando."* + `comunidadevitral.com.br`.
+7. **Rodapé Institucional:** Assinatura *"ver `docs/project_guidelines_md_academia_vitral.md` (fonte única da frase)"* + `comunidadevitral.com.br`.
 
 ---
 

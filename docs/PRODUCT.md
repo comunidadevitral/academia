@@ -53,7 +53,7 @@ Como o campo de formato foi mantido aberto no pedido, a especificação padrão 
    * **Mapa da Jornada do Discípulo** (visão geral de 2 minutos para visitantes).
 6. **Fluxo de Saída Natural (Próxima Estação):**
    * Card de convite suave para **`2 · Caminhada` (Estação 2 — Praticando o Caminho)** em `/estacoes/2-caminhada`, reforçando que a transição acontece quando fizer sentido, sem pressão.
-7. **Rodapé Institucional:** Assinatura *"A mesa está posta. O vitral tem espaço para você. A luz continua passando."* + `comunidadevitral.com.br`.
+7. **Rodapé Institucional:** Assinatura *"ver `docs/project_guidelines_md_academia_vitral.md` (fonte única da frase)"* + `comunidadevitral.com.br`.
 
 ---
 

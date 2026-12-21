@@ -132,4 +132,4 @@ Se houver divergência entre documentos, prevalece:
 
 ---
 
-*"A mesa está posta. O vitral tem espaço para você. A luz continua passando."* · `comunidadevitral.com.br`
+*"ver `docs/project_guidelines_md_academia_vitral.md` (fonte única da frase)"* · `comunidadevitral.com.br`

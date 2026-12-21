@@ -34,7 +34,7 @@ Todo arquivo `.html` deve ser uma página completa (`<!DOCTYPE html>`, `<html la
 * **Navegação Mobile (`<nav class="bottom-nav">`):**
   * Os mesmos **4 itens** do header, com área de toque mínima de `48×48dp` e `aria-current="page"` no ativo.
 * **Rodapé (`<footer>`):**
-  * Assinatura acolhedora (*"A mesa está posta. O vitral tem espaço para você. A luz continua passando."*) + `Academia Vitral · IPIB São José do Rio Preto · comunidadevitral.com.br`.
+  * Assinatura acolhedora (*"A mesa está posta. O café está fresco. Tem lugar para mais um."*) — **fonte única desta frase** (os demais documentos apenas referenciam) + `Academia Vitral · IPIB São José do Rio Preto · comunidadevitral.com.br`.
 
 ---
 

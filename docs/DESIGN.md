@@ -2,14 +2,21 @@
 name: Academia de Ensino Vitral
 description: Portal da Academia de Ensino da Comunidade Vitral — jornada de discipulado em 5 estações e 3 eixos
 colors:
-  primary: "#005F6B"
-  primary-deep: "#00434D"
-  neutral-bg: "#E9EDE9"
-  secondary: "#94A69A"
-  dark: "#1F2421"
-  muted: "#5B6B63"
-  border: "#D7DED9"
+  primary: "#5D4037"
+  primary-deep: "#3E2723"
+  neutral-bg: "#F6F2E9"
+  secondary: "#6D4C41"
+  dark: "#2E1B16"
+  muted: "#6D4C41"
+  border: "#B0A49A"
   light: "#FFFFFF"
+  surface-card: "#FCFBF7"
+  border-warm: "#E6DDD0"
+  accent-estacao-1: "#8FA876"
+  accent-luz: "#E8C37D"
+  accent-estacao-3: "#7E9EB2"
+  accent-estacao-4: "#C97B53"
+  accent-estacao-5: "#9E8FB2"
   gema-safira: "#2F5F92"
   gema-esmeralda: "#3F6F5A"
   gema-ambar: "#D99B2B"
@@ -71,19 +78,35 @@ Internamente, os tokens legados (`--teal-primary`, `--size-h2`, `--shadow-soft`�
 
 ## Colors
 
-One-sentence palette character: Petróleo profundo como identidade, sálvia clara como respiro, e as quatro gemas do vitral como acento — contraste acessível (WCAG 2.1 AA) e equilíbrio visual.
+One-sentence palette character: Café profundo como identidade, papel creme como respiro, e as quatro gemas do vitral como acento — contraste acessível (WCAG 2.1 AA) e equilíbrio visual.
 
-### Primary / Secondary / Neutral
+### Base & Neutros (Tema Café na Mesa / `@vitral_luz_suave`)
 
-- **Petróleo** (`--petroleo` · `#005F6B`): Identidade principal, headers, botões primários e destaques
-- **Petróleo Deep** (`--petroleo-deep` · `#00434D`): Gradiente do banner, hover do botão primário
-- **Sage** (`--sage` · `#94A69A`): Elementos de apoio, estados desabilitados e divisores sutis
-- **Sage Lighter** (`--sage-lighter` · `#C6D6CC`): Contorno de estado concluído, texto sobre banner
-- **Sage Claro** (`--sage-claro` · `#E9EDE9`): Fundo de bandas alternadas, hero, badges e hovers leves
-- **Off-black** (`--off-black` · `#1F2421`): Textos principais, títulos e superfícies escuras
-- **Muted** (`--muted-nova` · `#5B6B63`): Texto secundário, legendas, breadcrumb e rodapé
-- **Border** (`--border-nova` · `#D7DED9`): Divisores, contornos de tabela e limites de banda
+- **Papel Creme** (`--bg-cream` · `#F6F2E9`): Fundo principal do site (textura sutil de papel)
+- **Creme Claro** (`--surface-card` · `#FCFBF7`): Fundo de cartões e áreas de destaque leve
+- **Borda Suave** (`--border-warm` · `#E6DDD0`): Divisores, contornos de cards e tabelas
+- **Marrom Café Escuro** (`--text-coffee` · `#3D3228`): Texto principal, títulos e traços
+- **Café Suave / Sépia** (`--text-muted` · `#6E5F52`): Texto secundário, legendas e rótulos técnicos discretos
+
+### Marca Nova (aliases das páginas estáticas)
+
+- **Petróleo** (`--petroleo` · `#5D4037`): Cor primária, botões e rótulos técnicos (alias legado: `--teal-primary`)
+- **Petróleo Deep** (`--petroleo-deep` · `#3E2723`): Hover dos botões, contraste máximo
+- **Off-black** (`--off-black` · `#2E1B16`): Texto principal e títulos (alias legado: `--charcoal-dark`)
+- **Muted** (`--muted-nova` · `#6D4C41`): Texto secundário e legendas (alias legado: `--text-secondary`)
+- **Border** (`--border-nova` · `#B0A49A`): Divisores, bordas de cards e header
+- **Sage** (`--sage` · `#6D4C41`): Elementos de apoio e estados desabilitados
+- **Sage Claro** (`--sage-claro` · `#EFEBE9`): Fundo do hero e bandas alternadas
+- **Sage Lighter** (`--sage-lighter` · `#D7CCC8`): Fundo alternado suave
 - **Pure White** (`--white` · `#FFFFFF`): Fundos de cards e texto sobre fundos escuros
+
+### Acentos das Estações (Tema Café na Mesa)
+
+- **Verde Sálvia** (`--accent-estacao-1` · `#8FA876`): Destaque da **Estação 1 (`1 · Acolhida`)** e **Eixo 1**
+- **Dourado Luz Solar** (`--accent-luz` · `#E8C37D`): Luz do vitral, **Ciclo da Graça**, **Estação 2 (`2 · Caminhada`)** e `/recursos`
+- **Azul Calmo** (`--accent-estacao-3` · `#7E9EB2`): Destaque da **Estação 3 (`3 · Raízes`)** e transição do **Eixo 2**
+- **Terracota** (`--accent-estacao-4` · `#C97B53`): Destaque da **Estação 4 (`4 · Serviço`)** e **Eixo 3**
+- **Lilás Suave** (`--accent-estacao-5` · `#9E8FB2`): Destaque da **Estação 5 (`5 · Cuidado`)**
 
 ### Gemas do Vitral
 
@@ -96,7 +119,7 @@ As quatro gemas são a assinatura cromática da Comunidade Vitral. Aparecem como
 
 ### Named Rules
 
-**The Contrast Rule.** Texto principal `#1F2421` sobre `#FFFFFF` ou `#E9EDE9` cumpre 4.5:1 (WCAG AA). Texto `#FFFFFF` sobre `#005F6B` cumpre 7:1.
+**The Contrast Rule.** Texto principal `#2E1B16` sobre `#FFFFFF` ou `#F6F2E9` cumpre 4.5:1 (WCAG AA). Texto `#FFFFFF` sobre `#5D4037` cumpre 7:1.
 
 **The Gems Rule.** As gemas são **acento, nunca texto corrido**. Texto branco sobre `--ambar` (`#D99B2B`) reprova WCAG AA (2.4:1) — onde houver âmbar cheio, o texto é `--off-black`.
 
@@ -134,10 +157,10 @@ A escala é fluida (`clamp()`, sem breakpoints fixos) e vive em `css/tokens.css`
 
 **Shadow Vocabulary** (tingidas de petróleo, não de preto):
 
-- **Shadow SM** (`--shadow-sm` · `0 1px 2px rgba(0,95,107,.10)`): bordas elevadas, chips
-- **Shadow MD** (`--shadow-md` · `0 4px 12px rgba(0,95,107,.12)`): hover de botão e card
-- **Shadow LG** (`--shadow-lg` · `0 12px 32px rgba(0,95,107,.18)`): card do 404, elementos flutuantes
-- **Card em repouso** (`0 6px 18px rgba(0,67,77,.07)`) e **card em hover** (`0 12px 28px rgba(0,67,77,.12)`) — sombra própria de card, mais larga e mais suave que `--shadow-md`.
+- **Shadow SM** (`--shadow-sm` · `0 1px 2px rgba(61, 50, 40, 0.10)`): bordas elevadas, chips
+- **Shadow MD** (`--shadow-md` · `0 4px 12px rgba(61, 50, 40, 0.12)`): hover de botão e card
+- **Shadow LG** (`--shadow-lg` · `0 12px 32px rgba(61, 50, 40, 0.18)`): card do 404, elementos flutuantes
+- **Card em repouso** (`0 6px 18px rgba(61, 50, 40, 0.07)`) e **card em hover** (`0 12px 28px rgba(61, 50, 40, 0.12)`) — sombra própria de card, mais larga e mais suave que `--shadow-md`.
 
 **Explicit approach:** camadas de luz e sombra sutis expressam clareza e conexão espiritual, inspiradas na estética do vitral. Não há sombras estruturais pesadas; apenas camadas ambientais que sugerem profundidade sem competir com o conteúdo.
 
@@ -159,7 +182,7 @@ Character line: Botão que convida à ação principal com a cor de identidade p
 
 - **Shape:** Cantos 10px, `border: 1px solid transparent`
 - **Color:** Fundo `--petroleo`, texto `#FFFFFF`
-- **Hover:** Fundo `--petroleo-deep` + sombra `0 12px 26px rgba(0,95,107,.30)`
+- **Hover:** Fundo `--petroleo-deep` + sombra `0 12px 26px rgba(61, 50, 40, 0.30)`
 - **Active:** Escala `scale(0.98)`
 - **Disabled:** Fundo `--sage-claro`, texto `--off-black`, borda tracejada `--sage`, cursor `not-allowed`
 
@@ -169,7 +192,7 @@ Character line: Ação secundária que se revela através de borda, não de pree
 
 - **Shape:** Cantos 10px, `border: 1px solid --petroleo`
 - **Color:** Fundo transparente, texto `--petroleo`
-- **Hover:** Background `rgba(0,95,107,.08)`
+- **Hover:** Background `rgba(61, 50, 40, 0.08)`
 
 ### Ghost Button
 
@@ -182,28 +205,28 @@ Character line: Link e ações neutras que se integram ao conteúdo.
 
 - **Fundo:** `#FFFFFF`
 - **Borda:** nenhuma
-- **Sombra:** `0 6px 18px rgba(0,67,77,.07)`
-- **Hover:** `transform: translateY(-1px); box-shadow: 0 12px 28px rgba(0,67,77,.12)`
+- **Sombra:** `0 6px 18px rgba(61, 50, 40, 0.07)`
+- **Hover:** `transform: translateY(-1px); box-shadow: 0 12px 28px rgba(61, 50, 40, 0.12)`
 - **Border radius:** 10px (`--radius`)
 - **Acento da estação:** a gema tinge o círculo do ícone (opacidade 0.14) e o contorno de estado atual — nunca vira cor de texto
 
 ### Navigation
 
-- **Bottom Nav (mobile):** Fundo `#FFFFFF`, borda superior `1px solid --border-nova`, sombra `0 -2px 8px rgba(0,67,77,.06)`, texto `--muted-nova`, ativo em `--petroleo` com `aria-current="page"`. **3 itens:** Início, Jornada, Recursos.
+- **Bottom Nav (mobile):** Fundo `#FFFFFF`, borda superior `1px solid --border-nova`, sombra `0 -2px 8px rgba(61, 50, 40, 0.06)`, texto `--muted-nova`, ativo em `--petroleo` com `aria-current="page"`. **3 itens:** Início, Jornada, Recursos.
 - **Top Bar (desktop):** Fundo `rgba(255,255,255,.9)`, `backdrop-filter: blur(10px)`, borda inferior `1px solid --border-nova`
 
 ### Hero
 
 - **Fundo:** `linear-gradient(180deg, var(--sage-claro) 55%, #ffffff 100%)`
 - **Assinatura:** tira inferior de 6px com `--grad-gemas` (safira 0–25%, esmeralda 25–50%, âmbar 50–75%, rubi 75–100%)
-- **Eyebrow:** pílula `rgba(0,95,107,.08)` com borda `rgba(0,95,107,.25)`, texto `--petroleo`, `--label`
+- **Eyebrow:** pílula `rgba(61, 50, 40, 0.08)` com borda `rgba(61, 50, 40, 0.25)`, texto `--petroleo`, `--label`
 - **Sem animação de gradiente** — a tira é estática
 
 ## Do's and Don'ts
 
 ### Do
 
-- Usar os tokens de `css/tokens.css`: Petróleo `#005F6B`, Sage `#94A69A`, Off-black `#1F2421`, Sage Claro `#E9EDE9`, Border `#D7DED9`
+- Usar os tokens de `css/tokens.css`: Petróleo `#5D4037`, Sage `#6D4C41`, Off-black `#2E1B16`, Sage Claro `#EFEBE9`, Border `#B0A49A`
 - Aplicar Montserrat em todos os textos, via `var(--font-sans)`
 - Usar a tira de 4 gemas (25% cada) como assinatura da marca
 - Usar as gemas apenas como acento (tira, círculo do ícone, borda de painel), nunca como cor de texto corrido

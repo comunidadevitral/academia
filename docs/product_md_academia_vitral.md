@@ -170,4 +170,4 @@ academia-vitral/
 - [ ] A página `/recursos` centraliza **C.A.F.É.**, **G.A.P.I.S.**, **Sinal Verde**, os **4 Guias de Transição** e os documentos mestres.
 - [ ] Todos os botões de download apontam para a pasta local `/downloads/...` com atributos `download` configurados e tratamento limpo para arquivos que ainda serão subidos.
 - [ ] Layout responsivo, leve e agradável tanto no celular quanto no desktop.
-- [ ] Tom de voz acolhedor, sem jargões excludentes, fiel à assinatura: *"A mesa está posta. O vitral tem espaço para você. A luz continua passando."*
+- [ ] Tom de voz acolhedor, sem jargões excludentes, fiel à assinatura: *"ver `docs/project_guidelines_md_academia_vitral.md` (fonte única da frase)"*

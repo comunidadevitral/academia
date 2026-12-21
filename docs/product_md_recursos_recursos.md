@@ -47,7 +47,7 @@ A página **`/recursos`** funciona como a **estante de apoio aberta** da Academi
    * Atalho para leitura bíblica na **NVT** (tradução padrão da Trilha Vitral).
    * Informações práticas da Comunidade Vitral (IPIB São José do Rio Preto): encontros aos domingos (café 30 min antes) e site principal `comunidadevitral.com.br`.
 8. **Navegação Rápida para as 5 Estações:** Faixa discreta no rodapé com pílulas/links para `1 · Acolhida`, `2 · Caminhada`, `3 · Raízes`, `4 · Serviço` e `5 · Cuidado`.
-9. **Rodapé Institucional:** Assinatura *"A mesa está posta. O vitral tem espaço para você. A luz continua passando."* + `comunidadevitral.com.br`.
+9. **Rodapé Institucional:** Assinatura *"ver `docs/project_guidelines_md_academia_vitral.md` (fonte única da frase)"* + `comunidadevitral.com.br`.
 
 ---
 

@@ -48,7 +48,7 @@ Padrão híbrido leve (**Leitura de Resumo na Web + Download Direto em `/downloa
 8. **Navegação entre Estações (Saída Natural):**
    * *Anterior:* `← 1 · Acolhida` (`/estacoes/1-acolhida`)
    * *Próxima:* `3 · Raízes →` (`/estacoes/3-raizes`)
-9. **Rodapé Institucional:** Assinatura *"A mesa está posta. O vitral tem espaço para você. A luz continua passando."* + `comunidadevitral.com.br`.
+9. **Rodapé Institucional:** Assinatura *"ver `docs/project_guidelines_md_academia_vitral.md` (fonte única da frase)"* + `comunidadevitral.com.br`.
 
 ## 4. Mapeamento Oficial de Conteúdo e Downloads
 

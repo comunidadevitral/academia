@@ -78,3 +78,7 @@ A proposta atual é um arquivo único para validação. Na evolução, cada esta
 ## Tema
 
 Café à mesa para acolher, não cafeteria: papel creme, café escuro, verde Vitral como confiança e dourado luz em detalhes. Tokens de cor como variáveis CSS; componentes padronizados para estações, passos, recursos e sobre.
+
+## Estação 1
+
+Trilha de Novos copiada 100% de trilha-de-novos.pages.dev, Passos 1-9 no molde único. Recursos é estante única para todos; Mapa do facilitador em Recursos, Para quem acompanha. PDFs aguardam links a definir.

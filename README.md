@@ -74,3 +74,7 @@ A proposta atual é um arquivo único para validação. Na evolução, cada esta
 - Definir endereço final e forma de indicação do link.
 - Decidir a relação visual final entre o tema café da Academia e a identidade verde da Vitral.
 - Transformar o arquivo único de validação em páginas próprias por estação/passo.
+
+## Tema
+
+Café à mesa para acolher, não cafeteria: papel creme, café escuro, verde Vitral como confiança e dourado luz em detalhes. Tokens de cor como variáveis CSS; componentes padronizados para estações, passos, recursos e sobre.
